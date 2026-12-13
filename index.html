@@ -1,507 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COP-1 Analyzer</title>
-  <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --line: #dde2ea;
-      --text: #111827;
-      --muted: #6b7280;
-      --blue: #275df5;
-      --good: #167c42;
-      --mid: #9a6400;
-      --bad: #b42318;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .hero { margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
-    .subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pill { background: #eef2ff; color: #1d3fff; font-weight: 700; border-radius: 999px; padding: 6px 10px; min-width: 42px; text-align: center; }
-    .small { color: var(--muted); font-size: 13px; }
-    input[type='text'], input[type='url'], textarea {
-      width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; background: #fff;
-    }
-    textarea { min-height: 170px; resize: vertical; }
-    input[type='range'] { width: 100%; }
-    .score { font-size: 56px; font-weight: 800; line-height: 1; margin: 8px 0; }
-    .band { display: inline-block; border-radius: 999px; padding: 6px 10px; font-weight: 700; }
-    .good { background: #e8f7ee; color: var(--good); }
-    .mid { background: #fff2dc; color: var(--mid); }
-    .bad { background: #fdecec; color: var(--bad); }
-    .buttons, .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .buttons { margin-top: 14px; }
-    button, a.btn {
-      border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fff; color: var(--text); text-decoration: none; cursor: pointer; font: inherit;
-    }
-    button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fbfcfe; }
-    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .metric { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; }
-    .metric strong { display: block; font-size: 22px; margin-bottom: 4px; }
-    .evidence { display: grid; gap: 10px; }
-    .evidenceBlock { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; }
-    ul.tight { margin: 8px 0 0 18px; padding: 0; }
-    .steps { margin-top: 16px; display: grid; gap: 10px; }
-    .steps div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    @media (max-width: 920px) {
-      .grid, .subgrid, .metrics { grid-template-columns: 1fr; }
-      .score { font-size: 42px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Civic Optics — Public information audit</title>
+<meta name="description" content="Examine the clarity, navigability, timeliness and usefulness of civic information. Evidence first, judgment visible.">
+<style>
+:root{--ink:#1c2928;--muted:#5d6b69;--paper:#f6f5f0;--panel:#fffefa;--line:#d9ded8;--accent:#14614f;--accentLight:#e0eee7;--red:#a43e35;--focus:#bd8027}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{padding:21px max(22px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:#fffefa}
+.wordmark{font-weight:750;letter-spacing:-.04em;font-size:21px;text-decoration:none;color:var(--ink)}.wordmark span{color:var(--accent)}.toplinks{display:flex;gap:22px;font-size:13px}.toplinks a{color:var(--muted)}
+main{max-width:1244px;margin:auto;padding:44px 22px 78px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.18em;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5vw,66px);letter-spacing:-.04em;line-height:1.08;max-width:790px;margin:12px 0 16px;font-weight:500}h2{font-size:20px;letter-spacing:-.035em;line-height:1.3}h3{font-size:15px}p{max-width:750px}.lede{color:var(--muted);font-size:17px;max-width:710px;margin-bottom:35px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);align-items:start;gap:22px}.stack{display:grid;gap:20px}.panel{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:25px}.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:20px}.panel-head h2{margin:0}.index{font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent)}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:7px}.field{margin-bottom:15px}.field input,.field textarea{width:100%;border:1px solid #c5cec9;border-radius:5px;background:white;color:var(--ink);padding:11px 12px;outline-offset:2px}.field textarea{resize:vertical;min-height:155px;line-height:1.45}.field input::placeholder,.field textarea::placeholder{color:#73817c}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:15px}
+.btn{border:1px solid #b5c5bc;background:transparent;color:var(--ink);border-radius:5px;padding:10px 14px;font-weight:650;font-size:13px;min-height:40px}.btn:hover{background:var(--accentLight)}.btn.primary{border-color:var(--accent);background:var(--accent);color:#fff}.btn.primary:hover{background:#0e4b3d}.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{padding:11px 13px;border-left:3px solid #779c8e;background:#eef4f0;font-size:13px;margin-top:18px;white-space:pre-wrap}.status.error{border-left-color:var(--red);background:#fff0ee}.file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.file-row input{max-width:290px;font-size:12px}
+.rubric{display:grid;gap:0}.criterion{padding:17px 0;border-top:1px solid var(--line)}.criterion:first-child{padding-top:0;border:0}.criterion-head{display:flex;align-items:center;gap:10px;justify-content:space-between}.criterion h3{margin:0;font-weight:730}.criterion small{color:var(--muted)}.weight{color:var(--muted);font:600 11px ui-monospace,SFMono-Regular,Consolas,monospace}.controls{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:13px;align-items:center;margin:12px 0 9px}.controls input{width:100%;accent-color:var(--accent)}.value{font:700 21px ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right}
+.review{display:flex;align-items:start;gap:8px;font-weight:500;font-size:12px;color:var(--muted);margin:8px 0}.review input{margin:3px 0 0;accent-color:var(--accent)}.reviewed{color:var(--accent)}
+.evidence{padding-left:17px;margin:11px 0 0;color:var(--muted);font-size:12px}.evidence li{padding:2px 0}
+.result-panel{background:#e9efe8}.score-label{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:750;color:var(--accent)}.bigscore{font:500 clamp(54px,6vw,89px)/1 Georgia,serif;letter-spacing:-.07em;margin:13px 0 5px}.bigscore span{font:500 18px ui-sans-serif,system-ui;letter-spacing:0;color:var(--muted)}.status-label{display:inline-block;font-size:13px;font-weight:700;background:#d1e1d7;padding:4px 8px;border-radius:3px}.result-detail{margin:14px 0 0;color:var(--muted);font-size:13px}.coverage{margin-top:15px;font-size:12px;border-top:1px solid #cddacf;padding-top:12px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:0}.metric{padding:16px 0;border-top:1px solid var(--line)}.metric:nth-child(even){padding-left:16px}.metric:nth-child(1),.metric:nth-child(2){border-top:0}.metric .number{display:block;font-size:28px;font-weight:630;letter-spacing:-.04em;line-height:1.2}.metric .name{display:block;font-size:12px;color:var(--muted);margin-top:4px}.fine{color:var(--muted);font-size:12px}.notice{margin:0;border-top:1px solid var(--line);padding:14px 0 0;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:var(--muted);font-size:12px}footer a{margin:0 8px}
+@media(max-width:910px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr}main{padding-top:34px}}@media(max-width:520px){header{padding:17px}.toplinks{gap:11px}.toplinks a:last-child{display:none}.panel{padding:18px}main{padding:25px 13px 50px}.lede{font-size:15px}h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card hero">
-      <h1>COP-1 Semi-Automated Analyzer</h1>
-      <p>This version actually analyzes content. Paste a URL or paste the page text/HTML. The tool extracts evidence, suggests scores for all five categories, and lets you override them before exporting a report.</p>
-      <p class="small">Because this is a static GitHub Pages site, direct URL fetching can fail on some sites due to browser cross-origin rules. When that happens, paste the page text or HTML into the big box and the analyzer still works.</p>
-      <div class="links">
-        <a class="btn" href="protocol.md">Scoring standard</a>
-        <a class="btn" href="audit-template.md">Audit template</a>
-        <a class="btn" href="audits/sample_audit.md">Sample audit</a>
-        <a class="btn" href="README.md">README</a>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div>
-        <div class="card" style="margin-bottom:16px;">
-          <div class="subgrid" style="margin-bottom:12px;">
-            <div>
-              <label><strong>Page name</strong></label>
-              <input id="pageName" type="text" placeholder="Example: Fulton County absentee voting page" />
-            </div>
-            <div>
-              <label><strong>URL to analyze</strong></label>
-              <input id="pageUrl" type="url" placeholder="https://..." />
-            </div>
-          </div>
-
-          <label><strong>Paste page text or HTML</strong></label>
-          <textarea id="sourceInput" placeholder="Paste visible page text here, or paste raw HTML. If direct URL analysis fails, use this box."></textarea>
-
-          <div class="buttons">
-            <button class="primary" id="analyzeBtn">Analyze source</button>
-            <button id="exampleBtn">Load example</button>
-            <button id="resetBtn">Reset</button>
-            <button id="copyBtn">Copy report</button>
-          </div>
-          <div class="status small" id="statusBox">Waiting. Enter a URL or paste source text, then click Analyze source.</div>
-        </div>
-
-        <div class="card" style="margin-bottom:16px;">
-          <h2>Suggested scores</h2>
-          <p class="small">The analyzer sets these automatically from extracted evidence. You can adjust them manually.</p>
-
-          <div class="row">
-            <div class="head"><div><strong>Legibility</strong><div class="small">Readability, headings, lists, paragraph density</div></div><div class="pill" id="legibilityVal">5</div></div>
-            <input id="legibility" type="range" min="0" max="10" value="5" />
-          </div>
-          <div class="row">
-            <div class="head"><div><strong>Understandability</strong><div class="small">Plain language, jargon load, clarity of instructions</div></div><div class="pill" id="understandabilityVal">5</div></div>
-            <input id="understandability" type="range" min="0" max="10" value="5" />
-          </div>
-          <div class="row">
-            <div class="head"><div><strong>Navigability</strong><div class="small">Structure, links, headings, scanability</div></div><div class="pill" id="navigabilityVal">5</div></div>
-            <input id="navigability" type="range" min="0" max="10" value="5" />
-          </div>
-          <div class="row">
-            <div class="head"><div><strong>Currency</strong><div class="small">Dates, update signals, deadline freshness</div></div><div class="pill" id="currencyVal">5</div></div>
-            <input id="currency" type="range" min="0" max="10" value="5" />
-          </div>
-          <div class="row" style="margin-bottom:0;">
-            <div class="head"><div><strong>Actionability</strong><div class="small">Forms, contact info, steps, calls to action</div></div><div class="pill" id="actionabilityVal">5</div></div>
-            <input id="actionability" type="range" min="0" max="10" value="5" />
-          </div>
-        </div>
-
-        <div class="card">
-          <label><strong>Analyst notes</strong></label>
-          <textarea id="notes" placeholder="Add your own notes here. The analyzer will also suggest recommendations after a run."></textarea>
-        </div>
-      </div>
-
-      <div>
-        <div class="card" style="margin-bottom:16px;">
-          <h2>Result</h2>
-          <div class="score" id="score">50.0</div>
-          <div class="band mid" id="band">Needs work</div>
-          <p class="small" id="explanation">Analyze a source to get evidence-backed suggested scores.</p>
-          <div class="row" style="margin-top:14px; margin-bottom:0;">
-            <strong>Score interpretation</strong>
-            <div class="small" style="margin-top:8px;">
-              85-100 = excellent<br>
-              70-84 = strong<br>
-              55-69 = usable but flawed<br>
-              below 55 = hard for the public to use
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:16px;">
-          <h2>Extracted metrics</h2>
-          <div class="metrics">
-            <div class="metric"><strong id="wordCount">0</strong><span class="small">words</span></div>
-            <div class="metric"><strong id="readingEase">0</strong><span class="small">reading ease</span></div>
-            <div class="metric"><strong id="headingCount">0</strong><span class="small">headings</span></div>
-            <div class="metric"><strong id="linkCount">0</strong><span class="small">links</span></div>
-            <div class="metric"><strong id="dateCount">0</strong><span class="small">dates detected</span></div>
-            <div class="metric"><strong id="contactCount">0</strong><span class="small">contacts/forms detected</span></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Why the analyzer suggested those scores</h2>
-          <div class="evidence">
-            <div class="evidenceBlock"><strong>Legibility</strong><ul class="tight" id="legibilityEvidence"></ul></div>
-            <div class="evidenceBlock"><strong>Understandability</strong><ul class="tight" id="understandabilityEvidence"></ul></div>
-            <div class="evidenceBlock"><strong>Navigability</strong><ul class="tight" id="navigabilityEvidence"></ul></div>
-            <div class="evidenceBlock"><strong>Currency</strong><ul class="tight" id="currencyEvidence"></ul></div>
-            <div class="evidenceBlock"><strong>Actionability</strong><ul class="tight" id="actionabilityEvidence"></ul></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="steps">
-      <div><strong>1.</strong> Paste a URL and try Analyze source. If the site blocks browser fetches, paste the page text or HTML instead.</div>
-      <div><strong>2.</strong> Let the analyzer suggest scores, then adjust them if needed.</div>
-      <div><strong>3.</strong> Click Copy report and paste the result into a doc, sheet, email, or article draft.</div>
-    </div>
-  </div>
-
-  <script>
-    const ids = ["legibility", "understandability", "navigability", "currency", "actionability"];
-    const weights = { legibility: 0.20, understandability: 0.30, navigability: 0.20, currency: 0.15, actionability: 0.15 };
-    let lastAnalysis = null;
-
-    const jargonTerms = [
-      "pursuant", "herein", "thereof", "therein", "applicant", "affidavit", "eligibility",
-      "nonpartisan", "provisional", "jurisdiction", "certify", "statutory", "compliance",
-      "submission", "documentation", "verification", "ordinance", "registrar", "clerk"
-    ];
-    const actionTerms = [
-      "apply", "submit", "register", "download", "print", "sign", "upload", "complete",
-      "check", "find", "contact", "call", "email", "visit", "bring", "mail", "fax",
-      "vote", "request", "return", "track"
-    ];
-    const deadlineTerms = ["deadline", "due", "must be received", "no later than", "before", "by", "must submit"];
-
-    function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
-    function roundScore(n) { return Math.round(clamp(n, 0, 10)); }
-    function clean(text) { return (text || "").replace(/\s+/g, " ").trim(); }
-    function setStatus(msg) { document.getElementById("statusBox").textContent = msg; }
-    function isLikelyHTML(str) { return /<\/?[a-z][\s\S]*>/i.test(str || ""); }
-
-    function countSyllables(word) {
-      word = (word || "").toLowerCase().replace(/[^a-z]/g, "");
-      if (!word) return 0;
-      if (word.length <= 3) return 1;
-      const vowels = word.match(/[aeiouy]{1,2}/g);
-      let count = vowels ? vowels.length : 1;
-      if (word.endsWith("e")) count -= 1;
-      if (word.endsWith("le") && word.length > 2) count += 1;
-      return Math.max(1, count);
-    }
-
-    function parseDates(text) {
-      const matches = [];
-      const monthRegex = /\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2},?\s+\d{2,4}\b/gi;
-      const numericRegex = /\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g;
-      (text.match(monthRegex) || []).forEach(m => matches.push(m));
-      (text.match(numericRegex) || []).forEach(m => matches.push(m));
-      const parsed = matches.map(m => ({ raw: m, date: new Date(m) })).filter(x => !isNaN(x.date.getTime()));
-      return parsed;
-    }
-
-    function extractFromHTML(raw) {
-      const doc = new DOMParser().parseFromString(raw, "text/html");
-      doc.querySelectorAll("script,style,noscript,svg,canvas").forEach(el => el.remove());
-      const headings = [...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(el => clean(el.textContent)).filter(Boolean);
-      const links = [...doc.querySelectorAll("a[href]")].map(el => ({ text: clean(el.textContent), href: el.getAttribute("href") || "" }));
-      const buttons = [...doc.querySelectorAll("button,input[type='submit'],input[type='button']")].map(el => clean(el.textContent || el.value));
-      const listItems = [...doc.querySelectorAll("li")].map(el => clean(el.textContent)).filter(Boolean);
-      const title = clean(doc.title || headings[0] || "");
-      const text = clean(doc.body ? (doc.body.innerText || doc.body.textContent || "") : raw);
-      return { text, title, headings, links, buttons, listItems, formCount: doc.querySelectorAll("form").length };
-    }
-
-    function extractFromPlainText(raw) {
-      return { text: clean(raw), title: "", headings: [], links: [], buttons: [], listItems: [], formCount: 0 };
-    }
-
-    function scoreSource(extracted, url) {
-      const text = extracted.text;
-      const words = (text.match(/\b[\w'’-]+\b/g) || []);
-      const wordCount = words.length;
-      const sentenceCount = Math.max(1, (text.match(/[.!?]+/g) || []).length);
-      const avgWordsPerSentence = wordCount / sentenceCount;
-      let syllables = 0;
-      words.slice(0, 4000).forEach(w => syllables += countSyllables(w));
-      const syllablesPerWord = wordCount ? syllables / Math.min(wordCount, 4000) : 0;
-      const readingEase = wordCount ? (206.835 - (1.015 * avgWordsPerSentence) - (84.6 * syllablesPerWord)) : 0;
-      const paragraphs = text.split(/\n\s*\n/).map(clean).filter(Boolean);
-      const longParagraphs = paragraphs.filter(p => (p.match(/\b[\w'’-]+\b/g) || []).length > 120).length;
-      const headingCount = extracted.headings.length;
-      const linkCount = extracted.links.length;
-      const listCount = extracted.listItems.length;
-      const buttonCount = extracted.buttons.filter(Boolean).length;
-      const emailCount = (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/ig) || []).length;
-      const phoneCount = (text.match(/(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/g) || []).length;
-      const hasAddressish = /\b\d+\s+[A-Za-z0-9.\- ]+\b(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Drive|Dr\.?|Boulevard|Blvd\.?|Lane|Ln\.?|Way|Court|Ct\.?)\b/i.test(text);
-      const jargonCount = jargonTerms.reduce((sum, term) => sum + ((text.match(new RegExp("\\b" + term + "\\b", "gi")) || []).length), 0);
-      const actionCount = actionTerms.reduce((sum, term) => sum + ((text.match(new RegExp("\\b" + term + "\\b", "gi")) || []).length), 0);
-      const deadlineCount = deadlineTerms.reduce((sum, term) => sum + ((text.match(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi")) || []).length), 0);
-      const parsedDates = parseDates(text);
-      const now = new Date();
-      const recentDates = parsedDates.filter(d => Math.abs(now - d.date) / (1000 * 60 * 60 * 24) <= 540).length;
-      const updateWords = /(last updated|updated|revised|posted|effective|as of)/i.test(text);
-      const stepMarkers = /(step\s+1|1\.|first\b|how to\b|follow these steps|instructions)/i.test(text);
-
-      let legibility = 5;
-      if (readingEase >= 60) legibility += 2; else if (readingEase >= 45) legibility += 1; else if (readingEase < 25) legibility -= 2; else if (readingEase < 35) legibility -= 1;
-      if (headingCount >= 3) legibility += 1;
-      if (listCount >= 4) legibility += 1;
-      if (avgWordsPerSentence > 24) legibility -= 1;
-      if (longParagraphs >= 3) legibility -= 1;
-      legibility = roundScore(legibility);
-
-      let understandability = 5;
-      if (readingEase >= 55) understandability += 2; else if (readingEase >= 40) understandability += 1; else if (readingEase < 20) understandability -= 2; else if (readingEase < 30) understandability -= 1;
-      if (jargonCount >= 10) understandability -= 2; else if (jargonCount >= 4) understandability -= 1;
-      if (stepMarkers) understandability += 1;
-      if (actionCount >= 6) understandability += 1;
-      if (wordCount > 1600 && headingCount < 3) understandability -= 1;
-      understandability = roundScore(understandability);
-
-      let navigability = 4;
-      if (headingCount >= 4) navigability += 2; else if (headingCount >= 2) navigability += 1;
-      if (linkCount >= 3) navigability += 1;
-      if (listCount >= 5) navigability += 1;
-      if (buttonCount + extracted.formCount > 0) navigability += 1;
-      if (wordCount > 1400 && headingCount < 3) navigability -= 1;
-      navigability = roundScore(navigability);
-
-      let currency = 4;
-      if (recentDates > 0) currency += 4; else if (parsedDates.length > 0) currency += 2; else currency -= 1;
-      if (updateWords) currency += 1;
-      if (deadlineCount > 0) currency += 1;
-      currency = roundScore(currency);
-
-      let actionability = 4;
-      if (actionCount >= 6) actionability += 2; else if (actionCount >= 3) actionability += 1;
-      if (emailCount + phoneCount + (hasAddressish ? 1 : 0) > 0) actionability += 1;
-      if (buttonCount + extracted.formCount > 0) actionability += 1;
-      if (deadlineCount > 0) actionability += 1;
-      if (stepMarkers || listCount >= 5) actionability += 1;
-      actionability = roundScore(actionability);
-
-      const notes = [];
-      if (currency <= 5) notes.push("Add a visible last-updated date near the top.");
-      if (legibility <= 6) notes.push("Break dense text into shorter sections with stronger headings or bullets.");
-      if (understandability <= 6) notes.push("Replace bureaucratic wording with plainer language.");
-      if (navigability <= 6) notes.push("Move key actions, forms, and deadlines closer to the top.");
-      if (actionability <= 6) notes.push("Add clearer next-step instructions, deadlines, and contact info.");
-      if (!notes.length) notes.push("Mostly strong page. Focus on refining clarity and keeping update dates visible.");
-
-      return {
-        scores: { legibility, understandability, navigability, currency, actionability },
-        metrics: {
-          wordCount, sentenceCount, avgWordsPerSentence: avgWordsPerSentence.toFixed(1), readingEase: readingEase.toFixed(1),
-          headingCount, linkCount, listCount, longParagraphs, jargonCount, actionCount, deadlineCount,
-          dateCount: parsedDates.length, recentDates, emailCount, phoneCount, buttonCount, formCount: extracted.formCount,
-          hasAddressish, title: extracted.title, url: url || ""
-        },
-        evidence: {
-          legibility: [
-            `${wordCount} words total`,
-            `Reading ease ${readingEase.toFixed(1)}`,
-            `${headingCount} headings and ${listCount} list items detected`,
-            `${longParagraphs} very long paragraphs detected`
-          ],
-          understandability: [
-            `Average sentence length ${avgWordsPerSentence.toFixed(1)} words`,
-            `${jargonCount} jargon-like terms detected`,
-            `${actionCount} action words detected`,
-            stepMarkers ? `Step/instruction language detected` : `No strong step-by-step language detected`
-          ],
-          navigability: [
-            `${headingCount} headings`,
-            `${linkCount} links`,
-            `${buttonCount} buttons and ${extracted.formCount} forms`,
-            wordCount > 1400 ? `Long page length may hurt scanning` : `Page length is not unusually long`
-          ],
-          currency: [
-            `${parsedDates.length} dates detected`,
-            `${recentDates} recent dates detected`,
-            updateWords ? `Update language detected` : `No explicit update language detected`,
-            `${deadlineCount} deadline indicators detected`
-          ],
-          actionability: [
-            `${actionCount} action words detected`,
-            `${emailCount} emails and ${phoneCount} phone numbers detected`,
-            hasAddressish ? `Address-like location text detected` : `No clear address detected`,
-            `${buttonCount} buttons, ${extracted.formCount} forms, ${deadlineCount} deadline indicators`
-          ]
-        },
-        notes
-      };
-    }
-
-    function applySuggestedScores(scores) {
-      ids.forEach(id => {
-        document.getElementById(id).value = scores[id];
-        document.getElementById(id + "Val").textContent = scores[id];
-      });
-      calcFinal();
-    }
-
-    function fillEvidence(evidence) {
-      ids.forEach(id => {
-        const ul = document.getElementById(id + "Evidence");
-        ul.innerHTML = "";
-        (evidence[id] || []).forEach(line => {
-          const li = document.createElement("li");
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-      });
-    }
-
-    function updateMetrics(m) {
-      document.getElementById("wordCount").textContent = m.wordCount;
-      document.getElementById("readingEase").textContent = m.readingEase;
-      document.getElementById("headingCount").textContent = m.headingCount;
-      document.getElementById("linkCount").textContent = m.linkCount;
-      document.getElementById("dateCount").textContent = m.dateCount;
-      document.getElementById("contactCount").textContent = m.emailCount + m.phoneCount + m.buttonCount + m.formCount + (m.hasAddressish ? 1 : 0);
-    }
-
-    function calcFinal() {
-      let total = 0;
-      ids.forEach(id => {
-        const v = Number(document.getElementById(id).value);
-        document.getElementById(id + "Val").textContent = v;
-        total += v * weights[id];
-      });
-      const score = (total * 10).toFixed(1);
-      document.getElementById("score").textContent = score;
-      const band = document.getElementById("band");
-      const explanation = document.getElementById("explanation");
-      if (score >= 85) {
-        band.textContent = "Excellent"; band.className = "band good"; explanation.textContent = "This page is very strong and public-friendly.";
-      } else if (score >= 70) {
-        band.textContent = "Strong"; band.className = "band good"; explanation.textContent = "This page works well, though it still has room to improve.";
-      } else if (score >= 55) {
-        band.textContent = "Usable but flawed"; band.className = "band mid"; explanation.textContent = "This page is usable but has clear weaknesses.";
-      } else {
-        band.textContent = "Hard to use"; band.className = "band bad"; explanation.textContent = "This page is likely confusing or frustrating for the public.";
-      }
-    }
-
-    async function getSource() {
-      const pasted = document.getElementById("sourceInput").value.trim();
-      const url = document.getElementById("pageUrl").value.trim();
-      if (pasted) return { raw: pasted, mode: isLikelyHTML(pasted) ? "pasted HTML" : "pasted text", url };
-      if (!url) throw new Error("Enter a URL or paste page text/HTML first.");
-      try {
-        const res = await fetch(url, { mode: "cors" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const raw = await res.text();
-        return { raw, mode: "direct URL fetch", url };
-      } catch (err) {
-        throw new Error("Direct fetch failed. This usually means the site blocks browser cross-origin requests. Paste the page text or HTML into the big box instead.");
-      }
-    }
-
-    async function analyze() {
-      setStatus("Analyzing...");
-      try {
-        const source = await getSource();
-        const extracted = isLikelyHTML(source.raw) ? extractFromHTML(source.raw) : extractFromPlainText(source.raw);
-        const result = scoreSource(extracted, source.url);
-        lastAnalysis = { source, extracted, result };
-        if (!document.getElementById("pageName").value.trim()) {
-          document.getElementById("pageName").value = extracted.title || (source.url ? new URL(source.url).hostname : "Untitled page");
-        }
-        applySuggestedScores(result.scores);
-        updateMetrics(result.metrics);
-        fillEvidence(result.evidence);
-        document.getElementById("notes").value = result.notes.join(" ");
-        setStatus(`Analysis complete using ${source.mode}. Suggested scores applied automatically.`);
-      } catch (err) {
-        setStatus(err.message || "Analysis failed.");
-      }
-    }
-
-    document.getElementById("analyzeBtn").addEventListener("click", analyze);
-    document.getElementById("exampleBtn").addEventListener("click", () => {
-      document.getElementById("pageName").value = "Example absentee voting instructions";
-      document.getElementById("pageUrl").value = "";
-      document.getElementById("sourceInput").value = `<html><head><title>Vote by Absentee Ballot</title></head><body><h1>Vote by Absentee Ballot</h1><h2>Get Prepared</h2><p>You must be registered to vote. Bring ID. Request your ballot early.</p><h2>Request a Ballot</h2><ol><li>Download the application.</li><li>Print and sign it.</li><li>Email it to your county office.</li></ol><p>Applications must be received by May 10, 2026.</p><p>Questions? Email elections@example.gov or call 404-555-1234.</p></body></html>`;
-      analyze();
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      document.getElementById("pageName").value = "";
-      document.getElementById("pageUrl").value = "";
-      document.getElementById("sourceInput").value = "";
-      document.getElementById("notes").value = "";
-      ids.forEach(id => { document.getElementById(id).value = 5; document.getElementById(id + "Val").textContent = 5; document.getElementById(id + "Evidence").innerHTML = ""; });
-      ["wordCount","readingEase","headingCount","linkCount","dateCount","contactCount"].forEach(id => document.getElementById(id).textContent = 0);
-      lastAnalysis = null;
-      calcFinal();
-      setStatus("Reset. Enter a URL or paste source text, then click Analyze source.");
-    });
-
-    ids.forEach(id => document.getElementById(id).addEventListener("input", calcFinal));
-    calcFinal();
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const report = [
-        "Civic Optics Protocol Report",
-        "",
-        `Page: ${document.getElementById("pageName").value || "Untitled page"}`,
-        `URL: ${document.getElementById("pageUrl").value || "No URL entered"}`,
-        `Source mode: ${lastAnalysis ? lastAnalysis.source.mode : "manual only"}`,
-        "",
-        `Legibility: ${document.getElementById("legibility").value}/10`,
-        `Understandability: ${document.getElementById("understandability").value}/10`,
-        `Navigability: ${document.getElementById("navigability").value}/10`,
-        `Currency: ${document.getElementById("currency").value}/10`,
-        `Actionability: ${document.getElementById("actionability").value}/10`,
-        `Final COP-1 Score: ${document.getElementById("score").textContent}/100`,
-        `Band: ${document.getElementById("band").textContent}`,
-        "",
-        "Extracted metrics:",
-        `- Words: ${document.getElementById("wordCount").textContent}`,
-        `- Reading ease: ${document.getElementById("readingEase").textContent}`,
-        `- Headings: ${document.getElementById("headingCount").textContent}`,
-        `- Links: ${document.getElementById("linkCount").textContent}`,
-        `- Dates detected: ${document.getElementById("dateCount").textContent}`,
-        `- Contact/form signals: ${document.getElementById("contactCount").textContent}`,
-        "",
-        "Notes:",
-        document.getElementById("notes").value || "No notes entered."
-      ].join("\n");
-      try {
-        await navigator.clipboard.writeText(report);
-        const btn = document.getElementById("copyBtn");
-        const old = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => btn.textContent = old, 1200);
-      } catch {
-        alert(report);
-      }
-    });
-  </script>
+<header><a class="wordmark" href="index.html">Civic <span>Optics</span></a><nav aria-label="Project links" class="toplinks"><a href="protocol.md">Protocol</a><a href="audits/sample_audit.md">Sample audit</a><a href="https://github.com/henryeckersley/civic-optics-protocol">Source</a></nav></header>
+<main>
+<div class="eyebrow">COP-1 · Audit workbench</div>
+<h1>Can someone actually use this government page?</h1>
+<p class="lede">Read the evidence. Inspect the page. Record what works and what fails. Civic Optics measures useful signals and makes the human judgment explicit.</p>
+<div class="layout">
+<div class="stack">
+<section class="panel" aria-labelledby="source-title">
+<div class="panel-head"><h2 id="source-title">01 / Source material</h2><span class="index">INPUT</span></div>
+<div class="two"><div class="field"><label for="page">Page or service name</label><input id="page" maxlength="300" placeholder="Example: County absentee ballot guide"></div><div class="field"><label for="url">Public page URL (optional)</label><input id="url" type="url" maxlength="2000" placeholder="https://…"></div></div>
+<div class="field"><label for="source">Page text or HTML</label><textarea id="source" maxlength="500000" placeholder="Paste visible text or HTML here. Leave empty to attempt a direct URL fetch." spellcheck="false"></textarea><p class="hint">Direct URL access only works when the destination allows cross-origin requests. Paste or import the source if it blocks access. Text never leaves this browser through Civic Optics.</p></div>
+<div class="file-row"><label class="btn" for="sourceFile">Import .txt or .html</label><input id="sourceFile" type="file" accept=".txt,.html,.htm,text/plain,text/html" aria-label="Import source file"></div>
+<div class="actions"><button class="btn primary" id="analyze" type="button">Analyze source</button><button class="btn" id="example" type="button">Try a sample</button><button class="btn" id="reset" type="button">Clear workspace</button></div>
+<div class="status" id="status" role="status" aria-live="polite">Start with a public-service page or load the sample.</div>
+</section>
+<section class="panel" aria-labelledby="review-title">
+<div class="panel-head"><h2 id="review-title">02 / Editorial review</h2><span class="index">5 CRITERIA</span></div>
+<p class="fine">Suggestions describe detectable patterns, not verified quality. All five criteria require independent review before this becomes a completed audit. Currency is never inferred from a date string.</p>
+<div class="rubric" id="rubric"></div>
+<div class="field"><label for="notes">Findings, sources checked and recommended fixes</label><textarea id="notes" maxlength="20000" placeholder="Record evidence from the live page, checked deadlines, broken links, accessibility barriers and practical fixes."></textarea></div>
+</section>
+</div>
+<div class="stack">
+<section class="panel result-panel" aria-label="Audit score" aria-live="polite">
+<div class="score-label">Weighted civic optics index</div><div class="bigscore" id="total">— <span>/100</span></div><div class="status-label" id="band">Not started</div><p class="result-detail" id="detail">No score is produced until there is source material to review.</p><div class="coverage" id="coverage">Reviewed 0 of 5 criteria</div>
+</section>
+<section class="panel" aria-labelledby="metrics-title"><div class="panel-head"><h2 id="metrics-title">Evidence at a glance</h2><span class="index">OBSERVATIONS</span></div>
+<div id="metrics" class="metrics"><p class="fine">No content analyzed yet.</p></div><p class="notice">Reading ease is an English-language approximation, not a comprehension test. Structural counts require HTML. A copied text page cannot reveal contrast, keyboard usability or whether links work.</p>
+</section>
+<section class="panel" aria-labelledby="export-title">
+<div class="panel-head"><h2 id="export-title">03 / Preserve the audit</h2><span class="index">LOCAL EXPORT</span></div>
+<p class="fine">Export a reproducible record, including the proposed scores, which criteria were reviewed, and the evidence actually observed. A draft cannot masquerade as a complete audit.</p>
+<div class="actions"><button class="btn primary" id="copy" type="button" disabled>Copy report</button><button class="btn" id="markdown" type="button" disabled>Download .md</button><button class="btn" id="json" type="button" disabled>Download .json</button></div>
+<div class="file-row" style="margin-top:16px"><label class="btn" for="auditFile">Open saved audit</label><input id="auditFile" type="file" accept=".json,application/json" aria-label="Open previously exported audit"></div>
+<p class="notice">Your source text is not stored in downloaded audits. An audit JSON includes names, URLs, scores, evidence summaries and notes. Review that information before sharing.</p>
+</section>
+</div>
+</div>
+</main>
+<footer>Protocol COP-1 · Evidence and judgment, kept separate. <a href="protocol.md">Methodology</a><a href="README.md">Documentation</a></footer>
+<script type="module" src="./app.mjs"></script>
 </body>
 </html>

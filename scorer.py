@@ -1,55 +1,69 @@
 #!/usr/bin/env python3
+"""COP-1 weighted score calculator.
+
+Pure calculator only. An audit also requires inspection and evidence.
 """
-Civic Optics Protocol scorer
+from __future__ import annotations
 
-This script calculates the Civic Optics Index (COI) given scores for the five criteria.
-You can run it interactively or provide the scores as command‑line arguments.
+import argparse
+import json
+import math
 
-Example usage:
+CRITERIA = ("Legibility", "Understandability", "Navigability", "Currency", "Actionability")
+WEIGHTS = (0.20, 0.30, 0.20, 0.15, 0.15)
 
-    python3 scorer.py 8 7 8 8 9
 
-This would produce a COI of 7.85 (78.5/100).
-"""
-import sys
-from typing import List
+def compute_coi(scores: list[float] | tuple[float, ...]) -> float:
+    """Return a score on 0–10, without formatting or rounding."""
+    if len(scores) != len(CRITERIA):
+        raise ValueError("Exactly five scores are required (L U N C A).")
+    values = []
+    for name, value in zip(CRITERIA, scores):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} must be numeric.")
+        if not math.isfinite(value) or not 0 <= value <= 10:
+            raise ValueError(f"{name} must be finite and between 0 and 10.")
+        values.append(float(value))
+    return sum(w * v for w, v in zip(WEIGHTS, values))
 
-WEIGHTS = [0.20, 0.30, 0.20, 0.15, 0.15]
 
-CRITERIA = [
-    "Legibility",
-    "Understandability",
-    "Navigability",
-    "Currency",
-    "Actionability",
-]
-
-def compute_coi(scores: List[float]) -> float:
-    return sum(w * s for w, s in zip(WEIGHTS, scores))
-
-def main():
-    args = sys.argv[1:]
-    if args:
-        if len(args) != 5:
-            print("Please provide exactly five scores (0–10) for L, U, N, C, A.")
-            sys.exit(1)
-        scores = [float(x) for x in args]
-    else:
-        scores = []
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Compute the COP-1 weighted index.")
+    parser.add_argument("scores", metavar="SCORE", nargs="*", type=float,
+                        help="Five scores on 0–10, in L U N C A order.")
+    parser.add_argument("--json", action="store_true", help="Print machine-readable output.")
+    args = parser.parse_args(argv)
+    if args.scores and len(args.scores) != 5:
+        parser.error("provide all five scores or none for interactive entry")
+    values = list(args.scores)
+    if not values:
         for criterion in CRITERIA:
             while True:
                 try:
-                    val = float(input(f"Enter {criterion} score (0–10): "))
+                    entry = input(f"{criterion} (0–10): ")
+                except EOFError:
+                    parser.error("input ended before all scores were entered")
+                try:
+                    score = float(entry)
+                    compute_coi([score] * 5)
                 except ValueError:
-                    print("Invalid number.  Try again.")
+                    print("Enter a finite number from 0 to 10.")
                     continue
-                if 0 <= val <= 10:
-                    scores.append(val)
-                    break
-                else:
-                    print("Score must be between 0 and 10.")
-    coi = compute_coi(scores)
-    print(f"COI: {coi:.2f} (out of 10) or {coi * 10:.1f}/100")
+                values.append(score)
+                break
+    try:
+        result = compute_coi(values)
+    except ValueError as error:
+        parser.error(str(error))
+    if args.json:
+        print(json.dumps({"criteria": dict(zip(CRITERIA, values)),
+                          "score_out_of_10": round(result, 3),
+                          "score_out_of_100": round(result * 10, 1)}))
+    else:
+        print(f"COI: {result:.2f}/10 ({result * 10:.1f}/100)")
+        print("A calculated index does not establish that the page has been reviewed.")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
