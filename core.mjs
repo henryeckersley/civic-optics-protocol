@@ -25,7 +25,7 @@ export function totalScore(scores) {
     }
     sum += c.weight * n;
   }
-  return Math.round(sum * 1000) / 10; // score on a 0–100 scale, one decimal
+  return Math.round(sum * 100) / 10; // score on a 0–100 scale, one decimal
 }
 export function band(score) {
   if (!Number.isFinite(score) || score < 0 || score > 100) throw new RangeError('Invalid score');
