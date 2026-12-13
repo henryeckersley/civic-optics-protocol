@@ -1,0 +1,15 @@
+import {CRITERIA,analyzeText,totalScore} from './core.mjs';
+import {inspect} from './audit-engine.mjs';
+export function assess(raw,opts={}){
+ const report=inspect(raw,opts);
+ let text=raw,structure=null;
+ if(report.html){const doc=opts.document||globalThis.document,t=doc.createElement('template');t.innerHTML=raw;const root=t.content;root.querySelectorAll('script,style,template,noscript,iframe,svg,canvas,head,meta,link,base,[hidden],[aria-hidden="true"],nav,footer').forEach(e=>e.remove());const main=root.querySelector('main,[role=main],article')||root;
+ const blocks=Array.from(main.querySelectorAll('p,li,dd,td,blockquote,h1,h2,h3,h4,h5,h6')).filter(e=>!e.querySelector('p,li,dd,td,blockquote,h1,h2,h3,h4,h5,h6')).map(e=>e.textContent.trim()).filter(Boolean);text=blocks.join('\n\n');if(text.length<main.textContent.trim().length*.3)text=main.textContent;
+ structure={kind:'html',headings:main.querySelectorAll('h1,h2,h3,h4,h5,h6').length,links:main.querySelectorAll('a[href]').length,listItems:main.querySelectorAll('li').length,buttons:main.querySelectorAll('button').length,forms:main.querySelectorAll('form').length};
+ }
+ const result=analyzeText(text,structure);
+ return {...report,suggestions:result.scores,signals:result.evidence,metrics:result.metrics};
+}
+export function range(scores){let lo=0,hi=0,unknown=[];for(const c of CRITERIA){const n=scores?.[c.id];if(n===null||n===undefined){hi+=c.weight*100;unknown.push(c.id)}else{if(typeof n!=='number'||!Number.isFinite(n)||n<0||n>10)throw Error('Invalid rating');lo+=c.weight*n*10;hi+=c.weight*n*10}}return {low:Math.round(lo*10)/10,high:Math.round(hi*10)/10,unknown}}
+export function reportData(report,scores,reviewed,notes){const complete=CRITERIA.every(c=>reviewed[c.id]===true&&typeof scores[c.id]==='number');return {schema:'cop-audit/2',page:report.title,url:report.url,createdAt:report.at,task:'Understand and act on the information on this page',notes,sourceKind:report.kind,scores:{...scores},reviewed:{...reviewed},estimate:range(scores),reviewedScore:complete?totalScore(scores):null,metrics:report.metrics,evidence:report.signals,issues:report.issues,sha256:report.sha256||null}}
+export function toMarkdown(r){const out=['# Civic Optics Protocol',r.page,'Source: '+(r.url||'Pasted or example content'),'Inspected: '+r.createdAt,'Source type: '+r.sourceKind,'SHA-256: '+(r.sha256||'Unavailable'),'','Score: '+(r.reviewedScore!==null?r.reviewedScore+'/100 (all criteria marked reviewed)':r.estimate.low+'–'+r.estimate.high+'/100 (provisional heuristic; not a validated usability rating)'),''];for(const c of CRITERIA){out.push('## '+c.name+' ('+Math.round(c.weight*100)+'%)',r.scores[c.id]==null?'Not assessed':r.scores[c.id]+'/10'+(r.reviewed[c.id]?' — reviewed':' — estimate'),...((r.evidence||{})[c.id]||[]).map(x=>'- '+x),...r.issues.filter(x=>x.dimension===c.id).flatMap(x=>['- '+x.title,...x.evidence.map(y=>'  > '+y),'  Suggested fix: '+x.fix]),'')}return [...out,'## Reviewer notes',r.notes||'None recorded.','Heuristics do not establish accessibility, legal currency, or actual user outcomes.'].join('\n')+'\n'}
