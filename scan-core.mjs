@@ -74,6 +74,38 @@ export function scanEvidence(raw,{mode='civic',url='',capturedAt=new Date().toIS
  return {version:VERSION,mode,url:safeURL(url)||'',title:title||'Untitled source',capturedAt,sourceKind,wordCount:words.length,structure,questions,dateMentions,contacts,issues,links,coverage:{text:questions.filter(x=>x.status==='Text match').length,links:questions.filter(x=>x.status==='Link only').length,missing,total:questions.length}};
 }
 function decodeURIComponentSafe(x){try{return decodeURIComponent(x)}catch{return x}}
+// Follow only a bounded set of relevant, public government links, never sign-in or form submissions.
+export function relatedPages(scan,limit=2){
+ const canonical=value=>{try{const u=new URL(value);u.hash='';return u.href}catch{return ''}};
+ const root=canonical(scan.url),seen=new Set([root]),rank=new Map();
+ for(const q of scan.questions){
+  for(const link of q.links){
+   const href=canonical(link.url);if(!href||seen.has(href))continue;
+   const u=new URL(href);
+   if(u.protocol!=='https:'||u.username||u.password||u.port&&u.port!=='443'||!(/\.gov$/i.test(u.hostname)||/\.[a-z]{2}\.us$/i.test(u.hostname))||
+      /\.(?:pdf|zip|docx?|xlsx?|png|jpe?g|ics|csv)$/i.test(u.pathname)||/(?:^|\/)(?:login|signin|sign-in|logout|account|checkout|submit)(?:\/|$)/i.test(u.pathname))continue;
+   const weight=q.status==='Not found'?4:q.status==='Link only'?3:1;
+   const prior=rank.get(href)||{url:href,label:link.label,weight:0};
+   prior.weight+=weight;rank.set(href,prior);
+  }
+ }
+ return [...rank.values()].sort((a,b)=>b.weight-a.weight||a.url.localeCompare(b.url)).slice(0,Math.max(0,Math.min(2,limit)));
+}
+export function combineScans(root,others=[],failed=[]){
+ const sources=[root,...others].map((s,i)=>({id:i+1,title:s.title,url:s.url,capturedAt:s.capturedAt,sha256:s.sha256||null,sourceKind:s.sourceKind}));
+ const scans=[root,...others];
+ const questions=root.questions.map(q=>{
+  const citations=unique(scans.flatMap((s,i)=>{const item=s.questions.find(x=>x.id===q.id);return (item?.evidence||[]).map(text=>({text,source:i+1,url:s.url,title:s.title,capturedAt:s.capturedAt}));}),x=>x.text+'|'+x.source).slice(0,6);
+  const links=unique(scans.flatMap(s=>s.questions.find(x=>x.id===q.id)?.links||[]),x=>x.url+'|'+x.label).slice(0,6);
+  return {...q,status:citations.length?'Text match':links.length?'Link only':'Not found',evidence:citations.map(x=>x.text),citations,links};
+ });
+ const coverage={text:questions.filter(x=>x.status==='Text match').length,links:questions.filter(x=>x.status==='Link only').length,missing:questions.filter(x=>x.status==='Not found').length,total:questions.length};
+ const mentions=key=>unique(scans.flatMap((s,i)=>s[key].map(text=>({text,source:i+1,url:s.url,title:s.title}))),x=>x.text+'|'+x.source).slice(0,20);
+ const dateCitations=mentions('dateMentions'),contactCitations=mentions('contacts');
+ const issues=scans.flatMap((s,i)=>s.issues.filter(x=>!x.text.includes('common question(s)')).map(x=>({...x,source:i+1,text:(scans.length>1?'Source '+(i+1)+': ':'')+x.text})));
+ if(coverage.missing)issues.push({priority:'Review',text:coverage.missing+' common question(s) had no matching text or links across the scanned sources. Other pages may contain the information.'});
+ return {...root,sources,questions,coverage,wordCount:scans.reduce((n,s)=>n+s.wordCount,0),dateCitations,contactCitations,dateMentions:dateCitations.map(x=>x.text+' [Source '+x.source+']'),contacts:contactCitations.map(x=>x.text+' [Source '+x.source+']'),issues,links:unique(scans.flatMap(s=>s.links),x=>x.url+'|'+x.label).slice(0,200),failed};
+}
 export async function fingerprint(text){
  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}catch{return null}
 }
@@ -82,8 +114,9 @@ export function report(scan){
   'Source: '+(scan.url||'User-supplied text; no URL recorded'),'Title: '+scan.title,'Captured: '+scan.capturedAt,
   'Method: '+scan.version+' ('+scan.sourceKind+')','SHA-256: '+(scan.sha256||'Unavailable'),'',
   'Coverage: '+scan.coverage.text+' text matches, '+scan.coverage.links+' link-only matches, '+scan.coverage.missing+' not found; '+scan.coverage.total+' questions.','',
-  'These are keyword-based evidence matches on one captured page, not verified answers or official voting advice. No accessibility or legal certification is implied.',''];
- for(const q of scan.questions){lines.push('## '+q.label,'Status: '+q.status);for(const e of q.evidence)lines.push('> '+e.replace(/\n/g,' '));for(const link of q.links)lines.push('- '+link.label+': '+link.url);lines.push('')}
- lines.push('## Date mentions (not verified deadlines)',...(scan.dateMentions.length?scan.dateMentions:['No recognizable date strings found.']),'','## Contact mentions',...(scan.contacts.length?scan.contacts:['No contact strings detected.']),'','## Review priorities',...scan.issues.map(x=>'- '+x.text),'','Generated from a bounded single-page scan. Review the original source and linked pages before drawing conclusions.');
+  'These are keyword-based evidence matches across the captured pages, not verified answers or official voting advice. No accessibility or legal certification is implied.',''];
+ if(scan.sources){lines.push('## Source register');for(const s of scan.sources)lines.push('- ['+s.id+'] '+s.title+' — '+(s.url||'User-supplied or fictional source')+'; captured '+s.capturedAt+'; SHA-256 '+(s.sha256||'Unavailable'));lines.push('');if(scan.failed?.length){lines.push('Related pages not retrieved: '+scan.failed.map(x=>x.url+' ('+x.error+')').join('; '),'')}}
+ for(const q of scan.questions){lines.push('## '+q.label,'Status: '+q.status);if(q.citations){for(const e of q.citations)lines.push('> '+e.text.replace(/\n/g,' ')+' [Source '+e.source+']')}else{for(const e of q.evidence)lines.push('> '+e.replace(/\n/g,' '))}for(const link of q.links)lines.push('- '+link.label+': '+link.url);lines.push('')}
+ lines.push('## Date mentions (not verified deadlines)',...(scan.dateMentions.length?scan.dateMentions:['No recognizable date strings found.']),'','## Contact mentions',...(scan.contacts.length?scan.contacts:['No contact strings detected.']),'','## Review priorities',...scan.issues.map(x=>'- '+x.text),'','Generated from a bounded scan of up to three pages. Review the original source and linked pages before drawing conclusions.');
  return lines.join('\n')+'\n';
 }
