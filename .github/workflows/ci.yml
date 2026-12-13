@@ -26,7 +26,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
           python scorer.py 8 7 8 8 9 --json
       - name: Evidence engine tests
-        run: node --test tests/scan-core.test.mjs
+        run: node --test tests/scan-core.test.mjs tests/capture.test.mjs
       - name: Browser smoke test (real Chromium)
         run: |
           npm install --ignore-scripts --no-audit --no-fund

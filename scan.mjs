@@ -1,4 +1,5 @@
 import {scanEvidence,report,fingerprint,relatedPages,combineScans} from './scan-core.mjs';
+import {readCapture,captureBookmarklet} from './capture.mjs';
 const $=id=>document.getElementById(id), mode=document.body.dataset.mode;
 let current=null,busy=false;
 const text=(tag,value,cls='')=>{const e=document.createElement(tag);e.textContent=String(value);if(cls)e.className=cls;return e};
@@ -30,6 +31,7 @@ function render(result){
 }
 function getUrl(){const raw=$('url').value.trim();if(!raw)return '';let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{throw Error('Enter a valid public URL.')}if(u.protocol!=='https:'||u.username||u.password)throw Error('Use a public HTTPS URL without sign-in credentials.');return u.href}
 async function inspect(raw,url,kind,capturedAt){const result=scanEvidence(raw,{mode,url,capturedAt:capturedAt||new Date().toISOString()});result.sourceKind=kind||result.sourceKind;result.sha256=await fingerprint(raw);return result}
+async function scanSupplied(raw){const captured=readCapture(raw);if(captured){$('url').value=captured.url;return make(captured.html,captured.url,'Browser page capture',captured.capturedAt,false)}return make(raw,getUrl(),'User-supplied snapshot')}
 async function make(raw,url,kind,capturedAt,follow=false){
  const root=await inspect(raw,url,kind,capturedAt);const more=[],failed=[];const pages=follow?relatedPages(root):[];
  if(pages.length){msg('Primary page scanned. Checking '+pages.length+' related government page(s)…');const outcomes=await Promise.all(pages.map(async p=>{try{const data=await fetchPage(p.url);return {result:await inspect(data.html,data.url,'Retrieved related HTML',data.capturedAt)}}catch(e){return {failed:{url:p.url,error:e.message||'Could not retrieve'}}}}));const seen=new Set([root.url]);for(const o of outcomes){if(o.result&&!seen.has(o.result.url)){seen.add(o.result.url);more.push(o.result)}else if(o.failed)failed.push(o.failed)}}
@@ -47,12 +49,16 @@ $('scanForm').addEventListener('submit',async e=>{
   const url=getUrl();if(!url)throw Error('Enter a public page URL or choose the example.');
   msg('Retrieving the source page…');const data=await fetchPage(url);
   await make(data.html,data.url,'Retrieved HTML',data.capturedAt,$('follow').checked);
- }catch(err){$('pasteArea').hidden=false;msg((err.name==='AbortError'?'The page took too long to respond.':err.message||'Unable to retrieve the page.')+' Paste visible page text or saved HTML below to continue.'+(current?' The previous report remains below.':''),true)}
+ }catch(err){$('pasteArea').hidden=false;$('captureGuide').open=true;msg((err.name==='AbortError'?'The page took too long to respond.':err.message||'Unable to retrieve the page.')+' Paste visible page text or saved HTML below to continue.'+(current?' The previous report remains below.':''),true)}
  finally{setBusy(false)}
 });
 $('togglePaste').addEventListener('click',()=>{$('pasteArea').hidden=!$('pasteArea').hidden;if(!$('pasteArea').hidden)$('paste').focus()});
-$('scanPaste').addEventListener('click',async()=>{if(busy)return;setBusy(true);try{await make($('paste').value,getUrl(),'User-supplied snapshot')}catch(e){msg(e.message,true)}finally{setBusy(false)}});
-$('file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>750000){msg('Choose a file under 750 KB.',true);return}try{$('pasteArea').hidden=false;$('paste').value=await f.text();msg('File loaded. Choose Scan pasted source.')}catch{msg('File could not be read.',true)}finally{e.target.value=''}});
+$('scanPaste').addEventListener('click',async()=>{if(busy)return;setBusy(true);try{await scanSupplied($('paste').value)}catch(e){msg(e.message,true)}finally{setBusy(false)}});
+$('file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>1500000){msg('Choose a source file under 1.5 MB.',true);return}try{$('pasteArea').hidden=false;$('paste').value=await f.text();msg('File loaded. Choose Scan pasted source.');if(f.name.toLowerCase().endsWith('.json')){await scanSupplied($('paste').value)}}catch(err){msg(err.message||'File could not be read.',true)}finally{e.target.value=''}});
+$('captureBookmark').href=captureBookmarklet();
+$('captureBookmark').addEventListener('click',event=>{event.preventDefault();msg('Drag Capture civic page to your bookmarks bar. Then open the public page and click the saved bookmark.')});
+$('copyBookmark').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(captureBookmarklet());msg('Bookmark code copied. Create a bookmark and paste it into the bookmark URL field.')}catch{msg('Clipboard unavailable. Drag the capture link to your bookmarks bar instead.',true)}});
+$('scanClipboard').addEventListener('click',async()=>{if(busy)return;setBusy(true);try{const data=await navigator.clipboard.readText();await scanSupplied(data)}catch(err){$('pasteArea').hidden=false;$('paste').focus();msg('Clipboard could not be read or scanned. Paste the captured source or import its JSON file. '+(err.message||''),true)}finally{setBusy(false)}});
 const examples={
  civic:'<main><h1>Apply for a library card</h1><p>Residents of Example County may apply for a free library card. Bring photo identification and proof of address.</p><h2>How to apply</h2><p>Complete the application form online or visit a branch. You will receive a confirmation email.</p><h2>Hours and assistance</h2><p>Office hours are Monday through Friday. Call 555-010-0142 or email library@example.invalid for help.</p><p>Applications submitted by October 12, 2025 were eligible for the fictional pilot program.</p><a href="https://example.invalid/form">Application form</a><img src="x"><h4>Other information</h4></main>',
  election:'<main><h1>Example County election information (fictional)</h1><p>Residents can learn how to register to vote by visiting the registration page. Voter registration eligibility and qualifications are explained there.</p><h2>Voting options</h2><p>Early voting and absentee voting are available in this fictional example. The sample deadline was October 12, 2025; it is not a real deadline.</p><a href="https://example.invalid/register">Voter registration form</a><a href="https://example.invalid/locations">Find your polling place</a><a href="https://example.invalid/sample-ballot">Sample ballot</a><p>Contact the election office at elections@example.invalid for assistance.</p></main>'
