@@ -25,5 +25,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           python scorer.py 8 7 8 8 9 --json
+      - name: Browser smoke test (real Chromium)
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/cop-http.log 2>&1 &
+          sleep 2
+          npm run test:browser
       - name: Check Python bytecode
         run: python -m compileall -q scorer.py
