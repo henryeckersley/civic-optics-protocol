@@ -1,75 +1,64 @@
-# Civic Optics Protocol (COP-1)
+# Civic Optics Protocol
 
-This project scores whether a public-facing government page is actually usable.
+A local-first, evidence-led workbench for inspecting whether public-service information can actually be used by the people who need it. The web interface is in [index.html](index.html). It needs no backend, API key or build step.
 
-The homepage is now a **semi-automated analyzer**, not just a manual slider page.
+## Use
 
-## What the tool now does
+1. Serve this folder with a local HTTP server, or visit the deployed GitHub Pages edition if enabled. From a clone: python -m http.server 8000, then open http://localhost:8000.
+2. Paste the text or HTML of a public-service page, import saved .txt or .html, or enter an HTTPS URL. Direct URL access only works if the destination permits browser cross-origin requests.
+3. Click Analyze source. The tool records observable signals and provisional suggestions. Plain text cannot tell us how many headings and links a page actually has, so navigability is not automatically scored.
+4. Inspect the live page. Check mobile readability, keyboard accessibility, working links, plain-language clarity, completion steps and present official rules. Currency NEVER receives an automatic suggestion.
+5. Adjust each score, mark it reviewed, and record sources and recommendations under Findings.
+6. Copy the report, download Markdown, or download a JSON audit that can be reopened later.
 
-You can:
+An index is labeled Draft estimate until all five criteria have been marked reviewed. That still does not make it a legal compliance report, WCAG conformance statement or government endorsement.
 
-1. Paste a **URL** and let the site try to fetch the page.
-2. Or paste the **page text or raw HTML** directly.
-3. The analyzer then extracts evidence and suggests scores for:
-   - **Legibility**
-   - **Understandability**
-   - **Navigability**
-   - **Currency**
-   - **Actionability**
-4. You can still override the suggested scores manually.
-5. Click **Copy report** to export a writeup.
+## Method
 
-## What it automatically looks for
+| Criterion | Weight | Inspect |
+| --- | ---: | --- |
+| Legibility | 20% | Typography, contrast, spacing, paragraph density |
+| Understandability | 30% | Plain language and complete, clear instructions |
+| Navigability | 20% | Discoverability, orientation, working links |
+| Currency | 15% | Current official rules, forms and deadlines |
+| Actionability | 15% | Ability to finish the service task |
 
-The analyzer checks signals like:
+Index out of 100 = 10 times (0.20L + 0.30U + 0.20N + 0.15C + 0.15A). Each criterion is 0 through 10. Bands: 85+ Excellent, 70–84.9 Strong, 55–69.9 Usable but flawed, below 55 Hard to use.
 
-- word count
-- reading ease
-- heading count
-- links
-- list items
-- long paragraphs
-- detected dates
-- update language
-- action words
-- contact info
-- forms/buttons
-- jargon-like terms
+See [protocol.md](protocol.md) for scoring anchors.
 
-## Important limitation
+## What cannot be automated
 
-This is a static GitHub Pages site, so direct URL analysis can fail when a website blocks browser cross-origin requests.
+A voting deadline, municipal form, or government procedure may have changed without the page changing. A date printed on a page does not prove its instructions are correct. The tool collects date strings but NEVER turns them into a currency score. Check up-to-date official sources independently.
 
-When that happens, paste the visible page text or raw HTML into the source box and the analyzer still works.
+An approximate English Flesch score does not measure comprehension or accessibility. HTML heading/link counts cannot establish navigability. The software does not test color contrast, keyboard accessibility, legal validity, broken links or actual completion of a task.
 
-## Score interpretation
+## Privacy and exports
 
-- **85-100** = excellent
-- **70-84** = strong
-- **55-69** = usable but flawed
-- **Below 55** = hard for the public to use
+The workbench runs in the browser, does not install tracking analytics and does not upload pasted text to an application server. A direct URL fetch contacts the target website through your browser. Source text is held in session memory and is not included in downloaded audits. JSON includes page metadata, scores, review status, observations and analyst notes, so check it before sharing. Import validation rejects malformed scores and review flags.
 
-## Files in this repo
+## Test and develop
 
-| File | What it is |
-| --- | --- |
-| `index.html` | Semi-automated browser analyzer |
-| `protocol.md` | Scoring standard |
-| `audit-template.md` | Copyable writeup template |
-| `audits/sample_audit.md` | Example audit |
-| `scorer.py` | Command-line fallback calculator |
+The browser app uses standard HTML and ES modules. Run a local HTTP server: module imports may not work from file:// locations.
 
-## Good use cases
+~~~sh
+python -m http.server 8000
+node --test tests/*.test.mjs
+python -m unittest discover -s tests -p 'test_*.py'
+python scorer.py 8 7 8 8 9
+python scorer.py 8 7 8 8 9 --json
+~~~
 
-- compare election-information pages across counties
-- score school board notice pages
-- audit city service or permit pages
-- rank which public pages are easiest or hardest to use
+CI runs the JavaScript and Python tests on pushes and pull requests.
 
-## Notes
+## Contents
 
-This is still a **human-in-the-loop audit tool**, not a full autonomous crawler. The point is to combine extracted evidence with human judgment so the result is more defensible and publishable.
+- index.html: accessible, responsive audit workbench.
+- app.mjs: source acquisition, review controls, export/import.
+- core.mjs: pure measurements, scoring and validation.
+- scorer.py: optional standalone weighted-score CLI.
+- tests/: repeatable automated checks.
+- protocol.md: methods and limitations.
+- audits/sample_audit.md: an illustrative audit.
 
-## License
-
-CC0 / public domain.
+The existing project licensing and appropriate third-party attribution still apply.
