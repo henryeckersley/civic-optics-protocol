@@ -43,6 +43,9 @@ try{
   assert.equal(Object.keys(contents.scores).length,5);
   assert.equal('source' in contents,false);
 
+  assert.equal(await page.locator('#sourcePreview').isVisible(),true);
+  assert.match(await page.locator('#sourcePreview').innerText(),/Apply for a Library Card/);
+  await page.getByRole('button',{name:'Edit original source'}).click();
   await page.locator('#source').fill('Changed source text. ' .repeat(20));
   assert.equal(await page.locator('#copy').isDisabled(),true);
   assert.match(await page.locator('#coverage').innerText(),/SOURCE CHANGED/);

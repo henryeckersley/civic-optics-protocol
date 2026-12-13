@@ -71,6 +71,9 @@ function renderMetrics() {
     item.append(num,label);host.append(item);
   }
 }
+function showSourceInput(){byId('source').hidden=false;byId('sourcePreview').hidden=true;byId('editSource').hidden=true;}
+function showReadableSource(text){byId('sourcePreview').textContent=text;byId('sourcePreview').hidden=false;byId('source').hidden=true;byId('editSource').hidden=false;}
+byId('editSource').addEventListener('click',()=>{showSourceInput();byId('source').focus();});
 function markSourceChanged() {
   if(!state.analysis)return;
   state.dirty=true;renderResult();status('Source changed. Run Analyze source again before exporting.');
@@ -127,11 +130,14 @@ async function analyze(){
     resetScores();
     for(const c of CRITERIA)if(result.scores[c.id]!==null)state.scores[c.id]=result.scores[c.id];
     renderRubric();renderMetrics();renderResult();
+    if(source.kind==='direct URL fetch')byId('source').value=source.raw;
+    showReadableSource(parsed.text);
     status('Evidence extracted from '+state.sourceKind+'. Scores are provisional until you review each criterion.');
   }catch(error){state.dirty=Boolean(state.analysis);renderResult();status(error.message||'Analysis failed.',true)}
   finally{byId('analyze').disabled=false}
 }
 function clear(){
+  showSourceInput();byId('sourcePreview').textContent='';
   byId('page').value='';byId('url').value='';byId('source').value='';byId('sourceFile').value='';
   byId('notes').value='';state.analysis=null;state.imported=false;state.dirty=false;state.sourceKind='';
   resetScores();renderRubric();renderMetrics();renderResult();status('Workspace cleared. No audit data is retained by the application.');
@@ -183,7 +189,7 @@ byId('sourceFile').addEventListener('change',async event=>{
   const f=event.target.files?.[0];if(!f)return;
   if(!/\.(txt|html|htm)$/i.test(f.name)){status('Choose a .txt, .htm or .html file.',true);return}
   if(f.size>500000){status('File too large (500,000 character limit).',true);return}
-  byId('source').value=await f.text();markSourceChanged();status('Loaded '+f.name+'. Click Analyze source.');
+  showSourceInput();byId('source').value=await f.text();markSourceChanged();status('Loaded '+f.name+'. Click Analyze source.');
 });
 byId('copy').addEventListener('click',async()=>{
   const data=report(record());
@@ -199,7 +205,7 @@ byId('auditFile').addEventListener('change',async event=>{
   try{
     const data=validateAudit(JSON.parse(await f.text()));
     byId('page').value=data.page;byId('url').value=data.url;byId('notes').value=data.notes;
-    byId('source').value='';
+    showSourceInput();byId('sourcePreview').textContent='';byId('source').value='';
     state.scores={...data.scores};state.reviewed={...data.reviewed};
     state.analysis={scores:{...data.scores},metrics:data.metrics||{},evidence:data.evidence||{}};
     state.sourceKind=data.sourceKind||'saved audit';state.imported=true;state.dirty=false;
