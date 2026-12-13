@@ -3,7 +3,7 @@ import {mkdir} from 'node:fs/promises';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
- await page.goto('http://127.0.0.1:8765/');
+ await page.goto('http://127.0.0.1:8765/workbench.html');
  await page.getByRole('button',{name:'Try a sample'}).click();
  await page.getByText(/Evidence extracted from/).waitFor();
  await mkdir('screenshots',{recursive:true});
