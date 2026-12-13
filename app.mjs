@@ -21,7 +21,7 @@ function renderRubric() {
     const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='10';slider.step='1';
     slider.id='score-'+item.id;slider.setAttribute('aria-label',item.name+' score');slider.value=state.scores[item.id];
     slider.disabled=!state.analysis;
-    slider.addEventListener('input',()=>{state.scores[item.id]=Number(slider.value);state.reviewed[item.id]=false;renderRubric();renderResult()});
+    slider.addEventListener('input',()=>{state.scores[item.id]=Number(slider.value);state.reviewed[item.id]=false;val.textContent=slider.value;box.checked=false;review.classList.remove('reviewed');text.textContent='Mark reviewed after independent inspection';renderResult()});
     const val=document.createElement('output');val.className='value';val.htmlFor=slider.id;val.textContent=slider.value;
     controls.append(slider,val);section.append(controls);
     const review=document.createElement('label');review.className='review'+(state.reviewed[item.id]?' reviewed':'');
@@ -71,7 +71,7 @@ function renderMetrics() {
   }
 }
 function markSourceChanged() {
-  if(!state.analysis || state.imported)return;
+  if(!state.analysis)return;
   state.dirty=true;renderResult();status('Source changed. Run Analyze source again before exporting.');
 }
 function parseInput(raw) {
@@ -84,7 +84,15 @@ function parseInput(raw) {
     links:doc.querySelectorAll('a[href]').length,listItems:doc.querySelectorAll('li').length,
     buttons:doc.querySelectorAll('button,input[type=submit],input[type=button]').length,
     forms:doc.querySelectorAll('form').length};
-  const text=(doc.body?.innerText||doc.body?.textContent||'').trim();
+  const blocks=new Set(['P','DIV','SECTION','ARTICLE','MAIN','LI','BR','H1','H2','H3','H4','H5','H6','TR','TD','TH','FORM','NAV','FOOTER','HEADER']);
+  function collect(node){
+    if(node.nodeType===3)return node.nodeValue||'';
+    if(node.nodeType!==1)return '';
+    let str=blocks.has(node.tagName)?'\n':'';
+    for(const child of node.childNodes)str+=collect(child);
+    return str+(blocks.has(node.tagName)?'\n':'');
+  }
+  const text=collect(doc.body||doc.documentElement).replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   return {text,structure,title,kind:'HTML'};
 }
 async function acquireSource() {
