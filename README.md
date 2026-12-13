@@ -61,4 +61,4 @@ CI runs the JavaScript and Python tests on pushes and pull requests.
 - protocol.md: methods and limitations.
 - audits/sample_audit.md: an illustrative audit.
 
-The existing project licensing and appropriate third-party attribution still apply.
+License: CC0 / public domain, consistent with the project's original stated license. Third-party material retains its own rights.
