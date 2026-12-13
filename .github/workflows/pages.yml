@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -31,11 +32,22 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/audits
-          cp index.html unified-core.mjs protocol.html audit-ui.css audit-ui.mjs audit-engine.mjs scan.html protocol-ui.css protocol-ui.mjs compare.mjs PRODUCT.md workbench.html scan.css scan.mjs scan-core.mjs app.mjs core.mjs README.md protocol.md audit-template.md _site/
+          cp index.html unified-core.mjs protocol.html audit-ui.css audit-ui.mjs audit-engine.mjs scan.html workbench.html core.mjs README.md protocol.md PRODUCT.md audit-template.md _site/
           cp audits/sample_audit.md _site/audits/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Confirm uploaded artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 12); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
+            if [ "$count" -ge 1 ]; then exit 0; fi
+            sleep 3
+          done
+          echo "Pages artifact is not yet visible" >&2
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
