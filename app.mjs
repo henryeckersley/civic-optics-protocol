@@ -17,6 +17,7 @@ function renderRubric() {
     const title=document.createElement('h3');title.textContent=item.name;
     const weight=document.createElement('span');weight.className='weight';weight.textContent=(item.weight*100)+'% WEIGHT';
     heading.append(title,weight);section.append(heading);
+    const guide=document.createElement('p');guide.className='criterion-guide';guide.textContent=({legibility:'Can a reader comfortably see and scan the page?',understandability:'Can a first-time visitor understand the instructions?',navigability:'Can a visitor find the right information and reach the right service?',currency:'Do the instructions match current official rules and deadlines?',actionability:'Can a visitor complete the task or identify the next step?'})[item.id];section.append(guide);
     const controls=document.createElement('div');controls.className='controls';
     const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='10';slider.step='1';
     slider.id='score-'+item.id;slider.setAttribute('aria-label',item.name+' score');slider.value=state.scores[item.id];
@@ -26,7 +27,7 @@ function renderRubric() {
     controls.append(slider,val);section.append(controls);
     const review=document.createElement('label');review.className='review'+(state.reviewed[item.id]?' reviewed':'');
     const box=document.createElement('input');box.type='checkbox';box.checked=state.reviewed[item.id];box.disabled=!state.analysis;
-    box.addEventListener('change',()=>{state.reviewed[item.id]=box.checked;renderRubric();renderResult()});
+    box.addEventListener('change',()=>{state.reviewed[item.id]=box.checked;review.classList.toggle('reviewed',box.checked);text.textContent=box.checked?'Reviewed against live page and current guidance':'Mark reviewed after independent inspection';renderResult()});
     const text=document.createElement('span');
     text.textContent=state.reviewed[item.id]?'Reviewed against live page and current guidance':'Mark reviewed after independent inspection';
     review.append(box,text);section.append(review);
@@ -37,7 +38,7 @@ function renderRubric() {
     if(state.analysis && !state.imported && state.analysis.scores[item.id]===null) {
       const li=document.createElement('li');li.textContent='No automatic score available; 5 is an unreviewed placeholder.';list.append(li);
     }
-    section.append(list);host.append(section);
+    const details=document.createElement('details');details.className='evidence-details';details.open=Boolean(state.analysis);const summary=document.createElement('summary');summary.textContent='Evidence and limits';details.append(summary,list);section.append(details);host.append(section);
   }
 }
 function renderResult() {
@@ -70,6 +71,9 @@ function renderMetrics() {
     item.append(num,label);host.append(item);
   }
 }
+function showSourceInput(){byId('source').hidden=false;byId('sourcePreview').hidden=true;byId('editSource').hidden=true;}
+function showReadableSource(text){byId('sourcePreview').textContent=text;byId('sourcePreview').hidden=false;byId('source').hidden=true;byId('editSource').hidden=false;}
+byId('editSource').addEventListener('click',()=>{showSourceInput();byId('source').focus();});
 function markSourceChanged() {
   if(!state.analysis)return;
   state.dirty=true;renderResult();status('Source changed. Run Analyze source again before exporting.');
@@ -77,9 +81,9 @@ function markSourceChanged() {
 function parseInput(raw) {
   const html=/<(?:!doctype\s+html|html|body|main|article|section|h[1-6]|p|div|a|ul|ol|li|form|script|style)\b/i.test(raw);
   if(!html)return {text:raw, structure:null, title:'', kind:'pasted text'};
-  const doc=new DOMParser().parseFromString(raw,'text/html');
-  doc.querySelectorAll('script,style,noscript,template,svg,canvas,iframe').forEach(node=>node.remove());
-  const title=(doc.title||doc.querySelector('h1')?.textContent||'').trim();
+  const template=document.createElement('template');template.innerHTML=raw;const doc=template.content;
+  const title=(doc.querySelector('title')?.textContent||doc.querySelector('h1')?.textContent||'').trim();
+  doc.querySelectorAll('title,script,style,noscript,template,svg,canvas,iframe,link,meta,base').forEach(node=>node.remove());
   const structure={kind:'html',headings:doc.querySelectorAll('h1,h2,h3,h4,h5,h6').length,
     links:doc.querySelectorAll('a[href]').length,listItems:doc.querySelectorAll('li').length,
     buttons:doc.querySelectorAll('button,input[type=submit],input[type=button]').length,
@@ -87,12 +91,12 @@ function parseInput(raw) {
   const blocks=new Set(['P','DIV','SECTION','ARTICLE','MAIN','LI','BR','H1','H2','H3','H4','H5','H6','TR','TD','TH','FORM','NAV','FOOTER','HEADER']);
   function collect(node){
     if(node.nodeType===3)return node.nodeValue||'';
-    if(node.nodeType!==1)return '';
+    if(node.nodeType!==1&&node.nodeType!==11)return '';
     let str=blocks.has(node.tagName)?'\n':'';
     for(const child of node.childNodes)str+=collect(child);
     return str+(blocks.has(node.tagName)?'\n':'');
   }
-  const text=collect(doc.body||doc.documentElement).replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  const text=collect(doc).replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   return {text,structure,title,kind:'HTML'};
 }
 async function acquireSource() {
@@ -121,16 +125,19 @@ async function analyze(){
   try{
     const source=await acquireSource(), parsed=parseInput(source.raw);
     const result=analyzeText(parsed.text,parsed.structure);
-    if(!byId('page').value.trim())byId('page').value=parsed.title|| (byId('url').value?new URL(byId('url').value).hostname:'Untitled page');
+    if(!byId('page').value.trim())byId('page').value=parsed.title|| (byId('url').value.trim()||'Untitled page');
     state.analysis=result;state.imported=false;state.dirty=false;state.sourceKind=source.kind+'/'+parsed.kind;
     resetScores();
     for(const c of CRITERIA)if(result.scores[c.id]!==null)state.scores[c.id]=result.scores[c.id];
     renderRubric();renderMetrics();renderResult();
+    if(source.kind==='direct URL fetch')byId('source').value=source.raw;
+    showReadableSource(parsed.text);
     status('Evidence extracted from '+state.sourceKind+'. Scores are provisional until you review each criterion.');
   }catch(error){state.dirty=Boolean(state.analysis);renderResult();status(error.message||'Analysis failed.',true)}
   finally{byId('analyze').disabled=false}
 }
 function clear(){
+  showSourceInput();byId('sourcePreview').textContent='';
   byId('page').value='';byId('url').value='';byId('source').value='';byId('sourceFile').value='';
   byId('notes').value='';state.analysis=null;state.imported=false;state.dirty=false;state.sourceKind='';
   resetScores();renderRubric();renderMetrics();renderResult();status('Workspace cleared. No audit data is retained by the application.');
@@ -182,7 +189,7 @@ byId('sourceFile').addEventListener('change',async event=>{
   const f=event.target.files?.[0];if(!f)return;
   if(!/\.(txt|html|htm)$/i.test(f.name)){status('Choose a .txt, .htm or .html file.',true);return}
   if(f.size>500000){status('File too large (500,000 character limit).',true);return}
-  byId('source').value=await f.text();markSourceChanged();status('Loaded '+f.name+'. Click Analyze source.');
+  showSourceInput();byId('source').value=await f.text();markSourceChanged();status('Loaded '+f.name+'. Click Analyze source.');
 });
 byId('copy').addEventListener('click',async()=>{
   const data=report(record());
@@ -198,7 +205,7 @@ byId('auditFile').addEventListener('change',async event=>{
   try{
     const data=validateAudit(JSON.parse(await f.text()));
     byId('page').value=data.page;byId('url').value=data.url;byId('notes').value=data.notes;
-    byId('source').value='';
+    showSourceInput();byId('sourcePreview').textContent='';byId('source').value='';
     state.scores={...data.scores};state.reviewed={...data.reviewed};
     state.analysis={scores:{...data.scores},metrics:data.metrics||{},evidence:data.evidence||{}};
     state.sourceKind=data.sourceKind||'saved audit';state.imported=true;state.dirty=false;
