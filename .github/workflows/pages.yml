@@ -31,7 +31,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/audits
-          cp index.html scan.html protocol-ui.css protocol-ui.mjs compare.mjs PRODUCT.md workbench.html scan.css scan.mjs scan-core.mjs app.mjs core.mjs README.md protocol.md audit-template.md _site/
+          cp index.html protocol.html audit-ui.css audit-ui.mjs audit-engine.mjs scan.html protocol-ui.css protocol-ui.mjs compare.mjs PRODUCT.md workbench.html scan.css scan.mjs scan-core.mjs app.mjs core.mjs README.md protocol.md audit-template.md _site/
           cp audits/sample_audit.md _site/audits/
       - uses: actions/upload-pages-artifact@v3
         with:
