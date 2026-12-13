@@ -8,7 +8,7 @@ const page=await context.newPage();
 const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
 try{
-  await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+  await page.goto(new URL('workbench.html',process.env.BASE_URL||'http://127.0.0.1:8765/').href,{waitUntil:'networkidle'});
   assert.match(await page.title(),/Civic Optics/);
   assert.equal(await page.locator('#copy').isDisabled(),true);
 

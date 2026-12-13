@@ -1,5 +1,9 @@
 # Civic Optics Protocol
 
+## Automatic source evidence scanner
+
+The home page now scans a government URL or pasted source, extracts topic-matched excerpts and links, detects date and contact mentions, and exports a dated Markdown/JSON evidence report. It is a single-page evidence inventory, not a verified answer service. The original manual assessment is available at workbench.html. Hosted automatic retrieval supports HTTPS .gov and state .us addresses; other domains and blocked pages can be pasted manually. No AI or paid API is needed.
+
 A local-first, evidence-led workbench for inspecting whether public-service information can actually be used by the people who need it. The web interface is in [index.html](index.html). It needs no backend, API key or build step.
 
 ## Use
