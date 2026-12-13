@@ -34,7 +34,8 @@ jobs:
           sleep 2
           npm run test:browser
           node tests/screenshots.mjs
-          node tests/scan-browser.mjs
+          SCAN_BASE=http://127.0.0.1:8765/scan.html node tests/scan-browser.mjs
+          node tests/protocol-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: civic-optics-screenshots

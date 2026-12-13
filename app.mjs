@@ -139,12 +139,12 @@ async function analyze(){
 function clear(){
   showSourceInput();byId('sourcePreview').textContent='';
   byId('page').value='';byId('url').value='';byId('source').value='';byId('sourceFile').value='';
-  byId('notes').value='';state.analysis=null;state.imported=false;state.dirty=false;state.sourceKind='';
+  byId('notes').value='';byId('task').value='';state.analysis=null;state.imported=false;state.dirty=false;state.sourceKind='';
   resetScores();renderRubric();renderMetrics();renderResult();status('Workspace cleared. No audit data is retained by the application.');
 }
 function record(){
   const audit={schema:SCHEMA, createdAt:new Date().toISOString(),page:byId('page').value.trim(),
-    url:byId('url').value.trim(),notes:byId('notes').value,
+    url:byId('url').value.trim(),task:byId('task').value.trim(),notes:byId('notes').value,
     scores:{...state.scores},reviewed:{...state.reviewed},sourceKind:state.sourceKind,
     metrics:state.analysis?.metrics||null,evidence:state.analysis?.evidence||null};
   return validateAudit(audit);
@@ -179,7 +179,7 @@ function saveName(ext){return 'civic-optics-audit.'+ext}
 byId('analyze').addEventListener('click',analyze);
 byId('reset').addEventListener('click',clear);
 byId('example').addEventListener('click',()=>{
-  clear();byId('page').value='Sample library card application (fictional)';
+  clear();byId('page').value='Sample library card application (fictional)';byId('task').value='Find instructions for applying for a library card';
   byId('source').value='<html><head><title>Apply for a Library Card</title></head><body><h1>Apply for a Library Card</h1><p>Residents may request a free library card. Bring a photo ID and proof of residence when visiting a branch. You can also complete the form online.</p><h2>Who can apply?</h2><p>Adults living in the county can apply. Children must have a parent or guardian sign the form. Cards may be used at any library in the county.</p><h2>How to apply</h2><ol><li>Complete the application.</li><li>Show proof of address.</li><li>Pick up the card at a branch.</li></ol><p>Questions? Call 404-555-0134. The application is due by December 20, 2024. Check whether these instructions are current.</p><a href="/library/cards">Application form</a></body></html>';
   analyze();
 });
@@ -204,7 +204,7 @@ byId('auditFile').addEventListener('change',async event=>{
   if(f.size>2000000){status('Saved audit is too large.',true);return}
   try{
     const data=validateAudit(JSON.parse(await f.text()));
-    byId('page').value=data.page;byId('url').value=data.url;byId('notes').value=data.notes;
+    byId('page').value=data.page;byId('url').value=data.url;byId('notes').value=data.notes;byId('task').value=typeof data.task==='string'?data.task:'';
     showSourceInput();byId('sourcePreview').textContent='';byId('source').value='';
     state.scores={...data.scores};state.reviewed={...data.reviewed};
     state.analysis={scores:{...data.scores},metrics:data.metrics||{},evidence:data.evidence||{}};
