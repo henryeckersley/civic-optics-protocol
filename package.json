@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser-smoke.mjs"
+    "test:browser": "node tests/unified-browser.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.58.2"
