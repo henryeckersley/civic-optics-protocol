@@ -1,29 +1,39 @@
-# Civic Optics Protocol (COP‑1) – Scoring Standard
+# Civic Optics Protocol (COP-1) — scoring standard
 
-The Civic Optics Protocol evaluates civic information using five criteria.  Each criterion is scored on a 0–10 scale, where **0** means the site fails completely and **10** means it fully meets the criterion.  The Civic Optics Index (COI) is a weighted average of these scores.
+A page can be readable without being correct, and current without being usable. COP-1 evaluates five distinct properties of public-facing civic information. Each is a human judgment on a 0–10 scale.
 
-| Criterion | Weight | Description |
+| Criterion | Weight | Question |
 | --- | ---: | --- |
-| **Legibility** | 20 % | Measures whether the text and design are easy to read.  Consider font size, contrast, use of headings, bullet lists, and avoidance of dense paragraphs. |
-| **Understandability** | 30 % | Judges whether the content uses plain language, avoids jargon, and explains necessary background.  Instructions should be clear and unambiguous. |
-| **Navigability** | 20 % | Assesses how easily a user can find relevant information.  Well‑structured pages with clear sections, anchors, and links to external forms or calendars score higher. |
-| **Currency** | 15 % | Reflects whether the information is up‑to‑date.  Pages should display a recent update date and match current legal deadlines or procedures. |
-| **Actionability** | 15 % | Measures whether the page provides all the steps and links needed to complete the task (e.g., fill out a form, submit an application, contact the right office). |
+| **Legibility** | 20% | Can people read the page comfortably, including on mobile and with assistive settings? |
+| **Understandability** | 30% | Can a non-expert understand eligibility, conditions and instructions? |
+| **Navigability** | 20% | Can a visitor find the relevant information or service? |
+| **Currency** | 15% | Does the page match the rules, deadlines, forms and official guidance in effect now? |
+| **Actionability** | 15% | Can a visitor complete the task or confidently determine the next step? |
 
-## Scoring guidance
+The anchors are 9–10 exemplary, 7–8 mostly successful, 5–6 usable but flawed, 3–4 significant barriers, and 0–2 severe failure. Intermediate values are appropriate if justified.
 
-* **9–10:** Exemplary – fully satisfies the criterion.  For example, clear headings, large fonts, high‑contrast colors and bullet lists for legibility; plain‑English instructions with no missing steps for understandability.
-* **7–8:** Strong – minor issues but largely meets expectations.
-* **5–6:** Adequate – meets minimum requirements but room for improvement.
-* **3–4:** Weak – significant obstacles to use (e.g., dense legalistic language or confusing navigation).
-* **0–2:** Poor – fails to address the criterion.
+## Index
 
-## Calculating the Civic Optics Index
+~~~text
+COP-1 / 100 = 10 × (0.20 × L + 0.30 × U + 0.20 × N + 0.15 × C + 0.15 × A)
+~~~
 
-The COI is calculated as the weighted sum of the five criterion scores.  If **L** is the legibility score, **U** the understandability score, **N** the navigability score, **C** the currency score and **A** the actionability score, then:
+All five scores must be finite and within 0–10. Bands: 85+ Excellent; 70–84.9 Strong; 55–69.9 Usable but flawed; below 55 Hard to use. An index cannot be described as a reviewed audit until every criterion is independently evaluated. The browser distinguishes draft suggestions from reviewed scores.
 
-```
-COI = 0.20 × L + 0.30 × U + 0.20 × N + 0.15 × C + 0.15 × A
-```
+## Automated evidence and its limits
 
-The final index can be expressed on a 0‑100 scale by multiplying the result by 10.
+The workbench counts words, approximate reading ease, specified bureaucratic and action terms, date strings, and when HTML is supplied, headings, links, list items and forms. These are cues to investigate, not conclusions about real users. Plain text loses structure and therefore has no navigability estimate. Dates and update wording DO NOT establish freshness or legal validity. The software intentionally has no automatic currency estimate.
+
+## Manual inspections
+
+- **Legibility:** test at mobile sizes and increased zoom, contrast, spacing and link legibility. Reading ease is not an accessibility test.
+- **Understandability:** check whether a first-time visitor can identify eligibility, requirements, steps and exceptions without knowing government jargon.
+- **Navigability:** check the entry path, actual link destinations, meaningful labels, keyboard use and dead ends.
+- **Currency:** corroborate the page with authoritative, currently applicable regulations, deadlines, office instructions and forms. Record exact sources and check dates.
+- **Actionability:** attempt the actual user path without submitting a real form unless authorized. Check required documents, contacts and final outcome.
+
+## Reproducibility
+
+An audit should record the page URL, inspection date, intended user task, numeric ratings, which criteria were reviewed, key observed problems, current sources independently checked, and a prioritized fix. The findings are more useful than a small difference in composite index. Avoid comparing audits of different tasks or inspection standards as equivalent.
+
+A COP-1 audit does not certify accessibility, legal compliance or government approval.
