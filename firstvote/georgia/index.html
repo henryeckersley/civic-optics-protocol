@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstVote Georgia: voting in your county | Civic Optics</title>
+<meta name="description" content="Pick your Georgia county and go straight to where you register, check your polling place, vote early and see your ballot. Includes a score and a fix list for every county election website we could read.">
+<meta property="og:title" content="FirstVote, by Civic Optics">
+<meta property="og:description" content="Voting links for all 159 Georgia counties, and how well each election website guides a first-time voter.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="index-data.json" as="fetch" crossorigin>
+<link rel="preload" href="map.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="../../sign.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="../../"><img src="../../icon.svg" alt="" width="34" height="34">Civic Optics</a><nav aria-label="Main"><a href="../../#start">Check a page</a><a href="../" aria-current="true">Voting links</a><a href="../../#how">How it scores</a></nav></header>
+<main id="main">
+ <section class="start" aria-labelledby="h1">
+  <div class="pick sign blue">
+   <h1 id="h1">Voting links for your Georgia county</h1>
+   <p>FirstVote covers all 159 counties: register, find your polling place, see which ID to bring, and call the right office.</p>
+   <form id="find" role="search">
+    <label for="county">Your county</label>
+    <div class="field"><input id="county" list="names" autocomplete="off" placeholder="Type a county, such as Fulton" aria-describedby="findError"><button type="submit">Show links</button></div>
+    <datalist id="names"></datalist>
+    <p id="findError" class="error" role="alert"></p>
+   </form>
+   <p class="hint">Not sure which county you live in? Your <a href="https://mvp.sos.ga.gov/s/">My Voter Page</a> says, once you are registered.</p>
+   <p class="onpage">Also here: <a href="#statewide">Statewide results</a> <a href="#counties">All county scores</a> <a href="#method">Scoring method</a> <a href="../">Other states</a></p>
+  </div>
+  <figure class="map">
+   <div id="map"></div>
+   <figcaption>County election page score, out of 100<span id="legend" class="legend"></span></figcaption>
+  </figure>
+ </section>
+ <section id="result" class="result" hidden tabindex="-1"></section>
+ <section id="statewide" aria-labelledby="sw">
+  <h2 id="sw">What Georgia’s county election pages leave out</h2>
+  <p id="swLead" class="lead"></p>
+  <div id="bars" class="bars"></div>
+ </section>
+ <section id="counties" aria-labelledby="ch">
+  <div class="head"><h2 id="ch">All 159 counties</h2><div class="downloads"><button id="csv" type="button">Download CSV</button><a href="index-data.json" download>Download JSON</a></div></div>
+  <div class="filters"><label>Filter by name <input id="filter" type="search"></label><label>Missing or weak on <select id="weak"><option value="">Any task</option></select></label><label>Sort by <select id="sort"><option value="score">Highest score</option><option value="low">Lowest score</option><option value="population">Population</option><option value="name">Name</option></select></label></div>
+  <p id="count" class="small" role="status"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="County scores"><table><thead><tr><th scope="col">County</th><th scope="col" class="n">Score</th><th scope="col">12 tasks</th><th scope="col" class="n">Population</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </section>
+ <section id="method" aria-labelledby="mh">
+  <h2 id="mh">How the FirstVote score works</h2>
+  <div class="prose">
+   <p>This score counts voting tasks only. Civic Optics scores readability and accessibility separately, and each county report links to that check.</p>
+   <p>Our reader opens each county’s election page, then up to 10 pages it links to, and looks for 12 things a first-time voter needs. It tests every link it relies on.</p>
+   <dl class="key">
+    <div><dt><span class="dot clear"></span>Clear, 1 point</dt><dd>The election page names the task in a link or heading, or answers it in the text.</dd></div>
+    <div><dt><span class="dot partial"></span>Hard to spot or out of date, ½ point</dt><dd>It is one click further in, the link does not say what it is for, or the label names a past election year.</dd></div>
+    <div><dt><span class="dot none"></span>Not found or dead link, 0 points</dt><dd>We did not find it, or the only link to it returned an error.</dd></div>
+   </dl>
+   <p>The 12 results are averaged and shown out of 100. If a county has several election pages, its best one counts. Counties we could not read get no score rather than a zero.</p>
+   <h3>What it does not tell you</h3>
+   <p>A score is about one web page on one day. It says nothing about how a county runs elections, whether the page is accurate, or whether it meets accessibility law. A low score often means a small office with no web staff.</p>
+   <h3>How far to trust it</h3>
+   <p>We drew 205 findings at random, compared each with its evidence and judged 198 correct. We made that check ourselves; nobody outside the project has repeated it. The reader can miss text inside images and PDFs. Every finding shows its evidence so you can check it yourself.</p>
+   <p>Found a mistake? <a href="https://github.com/henryeckersley/civic-optics-protocol/issues/new">Report it</a> with the county name. Scoring rules, data and code are <a href="https://github.com/henryeckersley/civic-optics-protocol/tree/main/firstvote/georgia">public</a>.</p>
+  </div>
+ </section>
+</main>
+<footer><p>An independent project by <a href="https://henryeckersley.github.io/">Henry Eckersley</a>. Not a government website. Confirm dates and rules with your county or the <a href="https://sos.ga.gov/">Georgia Secretary of State</a>.</p><p><a href="../../#start">Check any other government page</a>, in any state.</p></footer>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>This page needs JavaScript. To vote in Georgia, go to mvp.sos.ga.gov.</noscript>
+<script type="module" src="index-ui.mjs"></script>
+</body>
+</html>

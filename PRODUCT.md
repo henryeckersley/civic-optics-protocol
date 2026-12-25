@@ -1,21 +1,40 @@
-# Civic Optics Protocol — product and research charter
+# Product
 
-COP-1 is an open, provisional measurement standard for public information. Its question is not merely whether information exists, but whether a resident can understand it and complete a defined task. The five original dimensions and weights are retained: legibility (20%), understandability (30%), navigability (20%), currency (15%), actionability (15%).
+**Main user:** the person at a city, county or agency who can edit web pages and has a list of complaints but no order to work in. They need to know what to fix first, where, and what to type.
 
-## Distinction
-ScanGov already publishes government digital-experience scorecards (https://docs.scangov.org/scorecard/); WAVE and Lighthouse provide accessibility/technical checks. COP-1's proposed differentiator is a reproducible task-level audit combining language, navigation, correctness against current authoritative sources and practical completion. Its rubric and weights are hypotheses, not a validated scientific scale.
+**Second user:** a resident, reporter or advocate who wants evidence that a page is failing people.
 
-The scanner is an evidence collection aid. It cannot establish that users understand a page or that it actually answers a question. Use it to locate passages and links and flag observable structure. Use the workbench for independent judgments. Compare only audits of the same predefined task and inspection protocol; differences in reviewer and context can invalidate direct comparisons.
+**What makes it different:** WAVE and Lighthouse check code. [ScanGov](https://docs.scangov.org/scorecard/) scores government sites on technical standards. Civic Optics also asks whether the page answers a resident's questions, and quotes the answer so a person can judge it.
+
+**Rules**
+
+- Every finding shows its evidence and says how to fix it.
+- A blocked page has no score. An unmeasured check is left out, never failed.
+- Quote possible answers. Never claim they are correct.
+- Never call a score proof of legal compliance.
+- Software may change wording only by swapping a word for a plainer one. A person writes the rest, and every change is listed before and after.
+- Pages people check stay in their browser, apart from the request to fetch a public address.
+
+## FirstVote, the elections section
+
+**Main user:** someone voting for the first time, on a phone, who knows their state and little else. They should reach the right page or phone number in under a minute.
+
+**Second user:** a school, library or club that wants links to share, and in Georgia a county election office that can change its page. The office needs the shortest list of fixes, text to paste, and evidence it can check.
+
+**FirstVote rules**
+
+- Voter links come first; scores come second.
+- Link to official pages. Say which links we could not open.
+- In Georgia, every task has a link for every county. If the county's own is missing, dead or old, use the state's.
+- Do not score a state until its county pages have been read and hand-checked, as Georgia's were.
+- Every finding shows where it came from.
+- Never send voters to a site that looks tampered with.
+- Unread is not zero.
+- A score describes a web page, not the people who run elections.
 
 ## Validation design
-Predefine task, starting location, endpoint, device, time limit and rules for external links. Gather task-success, navigation steps, elapsed time, errors and user confidence from actual users; record missing observations as unknown. Ask independent reviewers to score the same pages blinded to user outcomes. Test whether each dimension and the combined index predict observed outcomes, check inter-rater agreement, and compare against baselines such as readability and existing accessibility tools. Revise or abandon dimensions or weights that do not add value. Publish anonymized data, versioned methods and limitations. Do not claim validated scores before that work.
-
-## Product boundaries
-- Preserve the original COP-1 scoring and human review.
-- Collect evidence automatically wherever possible; distinguish a keyword match from an answer.
-- Compare equivalent reviewed audit records and export reproducible reports. Review flags are self-attestations, not third-party verification.
-- A blocked page or unknown fact is not a failure score. Never infer legal currency from date strings.
-- FirstVote Index is a separate domain-specific research project, not a second general-purpose scanner.
+Predefine task, starting location, endpoint, device, time limit and rules for external links. Gather task-success, navigation steps, elapsed time, errors and user confidence from actual users; record missing observations as unknown. Score the same pages with COP-2, and ask independent reviewers to judge whether each quoted answer really answers the question, blinded to user outcomes. Test whether each dimension and the combined index predict observed outcomes, check inter-rater agreement, and compare against baselines such as readability and existing accessibility tools. Revise or abandon dimensions or weights that do not add value. Publish anonymized data, versioned methods and limitations. Do not claim validated scores before that work.
 
 ## Hosting
-Canonical site: https://henryeckersley.github.io/civic-optics-protocol/. Source: https://github.com/henryeckersley/civic-optics-protocol. The static GitHub Pages interface currently depends on the bounded public-page retrieval API hosted by FirstVote on Vercel; pasted sources work without that service. GitHub Actions builds and deploys the static files.
+
+GitHub Actions publishes `main` to GitHub Pages. The page reader is `api/scan.js` in the FirstVote Index repository, on Vercel. Pasted HTML and the bookmarklet work without it.

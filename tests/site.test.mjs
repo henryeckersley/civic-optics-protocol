@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {parse,crawl} from '../cli.mjs';
+import {audit,read} from '../checks.mjs';
+import {build,compare,csv,load,markdown,next,pageKey} from '../site.mjs';
+const T='2026-12-24',wrap=(b,t='Permits')=>`<html><head><title>${t}</title></head><body><nav><a href="/news/1">News</a><a href="/about">About</a><a href="/"><img src="/logo.png"></a></nav><main><h1>${t}</h1>${b}</main></body></html>`;
+const one=(path,b,t)=>audit(parse(wrap(b,t)),{url:'https://www.example.gov'+path,today:T,kind:'information'});
+const rep=(...p)=>build(p,{start:p[0].url,today:T});
+test('the crawl prefers content links nearby and skips files, news and other sites',()=>{
+ const p=read(parse(wrap('<a href="/permits/fees">Fees</a><a href="/parks">Parks</a><a href="/permits/form.pdf">Form</a><a href="https://other.gov/x">Other</a><a href="/permits#top">Here</a>')),'https://www.example.gov/permits/');
+ const got=next(p,'https://www.example.gov/permits/',new Set([pageKey('https://example.gov/permits')]),9).map(u=>new URL(u).pathname);assert.deepEqual(got.slice(0,2),['/permits/fees','/parks']);assert.ok(!got.some(x=>/pdf|news/.test(x)));
+});
+test('a problem on every page is one template fix',()=>{const r=rep(one('/a','<p>A</p>'),one('/b','<p>B</p>'),one('/c','<p>C</p>'));const f=r.fixes.find(f=>f.id==='alt');assert.ok(f.template);assert.equal(f.items.length,1);assert.equal(f.items[0].pages.length,3);assert.equal(csv(r).split('\r\n').filter(l=>/no description/.test(l)).length,1)});
+test('fixes run from most to least serious',()=>{const w=rep(one('/a','<a href="/x">Click here</a>')).fixes.map(f=>f.weight);assert.deepEqual(w,[...w].sort((a,b)=>b-a));const m=markdown(rep(one('/a','<a href="/x">Click here</a>')));assert.ok(m.indexOf('## Fix first')<m.indexOf('## Fix soon')&&m.indexOf('## Fix soon')<m.indexOf('## Polish'))});
+test('a saved report reloads to the same score, and edits to the score are ignored',()=>{const r=rep(one('/a','<p>A</p>')),j=JSON.parse(JSON.stringify(r));j.score=99;j.pages[0].score=99;assert.equal(load(j).score,r.score);assert.throws(()=>load('{"schema":"x"}'),/not a Civic Optics/);assert.throws(()=>load({...j,pages:[{url:1}]}),/incomplete/)});
+test('comparison lists fixed and new problems on shared pages only',()=>{const old=rep(one('/a','<a href="/x">Click here</a>'),one('/gone','')),now=rep(one('/a','<a href="/x">Fees</a><input placeholder="Name">'));const d=compare(now,old);assert.equal(d.pages,1);assert.ok(d.fixed.some(x=>/do not say where/.test(x.problem)));assert.ok(d.added.some(x=>/no label/.test(x.problem)));assert.equal(compare(now,rep(one('/z',''))),null)});
+test('spreadsheet cells cannot run formulas',()=>{const r=rep(one('/a','<a href="/x">Click here</a>'));r.fixes[0].items=[{text:'=1+1',pages:['https://a.gov']}];assert.match(csv(r),/"'=1\+1"/)});
+const site=createServer((q,s)=>{const P={'/':wrap('<a href="/fees">Fees</a><a href="/missing">Old form</a><a href="/wall">Portal</a>'),'/fees':wrap('<p>$20</p>','Fees')};if(q.url==='/wall')return s.writeHead(403).end();P[q.url]?s.writeHead(200,{'content-type':'text/html'}).end(P[q.url]):s.writeHead(404).end()});
+test('crawl reads pages, reports dead links and never calls a blocked page dead',async t=>{
+ await new Promise(r=>site.listen(0,'127.0.0.1',r));t.after(()=>{site.close();site.closeAllConnections()});const base=`http://127.0.0.1:${site.address().port}/`;
+ const r=await crawl(base,{pages:5,links:true,today:T});assert.deepEqual(r.pages.map(p=>new URL(p.url).pathname),['/','/fees']);
+ const dead=r.fixes.find(f=>f.id==='dead');assert.ok(dead.items.some(i=>i.detail.endsWith('/missing')));assert.ok(!dead.items.some(i=>i.detail.endsWith('/wall')));assert.ok(r.skipped.some(s=>/turns away/.test(s.reason)));
+ const dir=await mkdtemp(join(tmpdir(),'co-')),cli=(...a)=>new Promise(d=>{const env={...process.env};delete env.NODE_USE_ENV_PROXY;const c=spawn(process.execPath,[new URL('../cli.mjs',import.meta.url).pathname,...a],{env});let o='';c.stdout.on('data',x=>o+=x);c.stderr.on('data',x=>o+=x);c.on('close',code=>d({code,o}))});
+ const a=await cli(base,'--json',join(dir,'r.json'),'--fail-under','100');assert.equal(a.code,1,a.o);assert.equal(load(await readFile(join(dir,'r.json'),'utf8')).pages.length,2);
+ const b=await cli(base,'--compare',join(dir,'r.json'),'--fail-under','0');assert.equal(b.code,0,b.o);assert.match(b.o,/0 fixed, 0 new/);
+ assert.equal((await cli('--pages','0',base)).code,2);assert.equal((await cli(base+'missing')).code,2);
+});

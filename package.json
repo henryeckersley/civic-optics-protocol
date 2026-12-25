@@ -1,12 +1,26 @@
 {
   "name": "civic-optics-protocol",
+  "version": "2.0.0",
+  "description": "Checks whether residents can read, trust and act on government web pages",
   "private": true,
   "type": "module",
+  "bin": {
+    "civic-optics": "cli.mjs"
+  },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/unified-browser.mjs"
+    "start": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.mjs firstvote/tests/*.test.mjs firstvote/georgia/tests/*.test.mjs",
+    "collect": "node firstvote/georgia/scripts/collect.mjs && node firstvote/scripts/states.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/a11y.mjs && node firstvote/tests/browser.mjs && node firstvote/georgia/tests/browser.mjs"
+  },
+  "dependencies": {
+    "linkedom": "0.18.15"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright-core": "1.58.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

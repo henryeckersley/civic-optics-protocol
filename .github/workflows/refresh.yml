@@ -1,0 +1,32 @@
+# Re-reads every Georgia county page and retests every state link monthly and puts the result on the data-refresh branch for review.
+# It never changes main. Merge the branch to publish new scores.
+name: Refresh voting data
+on:
+  schedule:
+    - cron: '17 9 5 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: cp firstvote/georgia/index-data.json /tmp/previous.json
+      - run: npm run collect
+      - name: Stop if the numbers look wrong
+        run: node firstvote/georgia/scripts/check-data.mjs firstvote/georgia/index-data.json /tmp/previous.json | tee "$GITHUB_STEP_SUMMARY"
+        shell: bash -eo pipefail {0}
+      - name: Push for review
+        run: |
+          git diff --quiet firstvote && exit 0
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -B data-refresh
+          git commit -am "Refresh voting data"
+          git push -f origin data-refresh

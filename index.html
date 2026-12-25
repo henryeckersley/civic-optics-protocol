@@ -1,1 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civic Optics Protocol</title><meta name="description" content="Measure how readable, clear, navigable, current and actionable a government information page is."><link rel="stylesheet" href="audit-ui.css"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#174e4b"/><path d="M5 16q11-17 22 0-11 17-22 0Z" fill="none" stroke="white" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="white"/></svg>Civic Optics</a><a href="#method" id="methodLink">How scoring works</a></header><main id="main"><section class="entry"><h1>How usable is this government page?</h1><p>Check how easily people can read, understand and act on public information.</p><div id="context" hidden><label for="task">Task to review</label><input id="task" maxlength="160"></div><form id="form"><label for="url" class="sr">Government page URL</label><input id="url" type="text" inputmode="url" placeholder="Enter a government page URL" maxlength="2000"><button id="run" class="primary" type="submit">Analyze page</button></form><div class="alternatives"><button id="sample" type="button" class="text-button">Try an example</button><button id="pasteToggle" type="button" class="text-button" aria-expanded="false" aria-controls="pastePanel">Paste page content instead</button></div><div id="pastePanel" hidden><label for="paste">Page text or HTML</label><textarea id="paste" rows="5" maxlength="500000" placeholder="Copy the page content here"></textarea><button type="button" id="pasteRun" class="primary">Analyze pasted content</button></div><p id="status" role="status" aria-live="polite">Automatic retrieval works on public .gov and state .us pages.</p></section><section id="results" hidden aria-label="Audit results"><div class="source"><div><h2 id="pageTitle" tabindex="-1"></h2><p id="sourceMeta"></p><a id="sourceLink" target="_blank" rel="noopener noreferrer">View original page</a></div><button id="export" class="secondary">Download report</button></div><div class="report"><aside class="summary"><p class="scoreLabel" id="scoreLabel">Estimated score</p><div class="score"><strong id="score">—</strong><span>/100</span></div><p id="scoreNote"></p><div class="meter" role="img" aria-label="Estimated score range"><span id="meterLow"></span><span id="meterRange"></span></div><p id="coverage"></p><div id="priority" class="score-help"></div></aside><div class="criteria"><h3>Score breakdown</h3><div id="rows"></div></div></div><details id="notesPanel"><summary>Reviewer notes and sources checked</summary><label for="notes" class="sr">Reviewer notes</label><textarea id="notes" rows="3" maxlength="20000" placeholder="Record what you verified or tested."></textarea><button id="json" type="button" class="secondary">Download JSON</button></details></section><aside class="pilot"><strong><a href="https://firstvote-index.vercel.app/" target="_blank" rel="noopener">FirstVote Index ↗</a></strong><p>Can new voters find a sample ballot or a polling place? Explore 12 tasks across six Georgia counties. This Civic Optics pilot scores visible routes separately from COP-1.</p></aside><details id="method"><summary>How scoring works</summary><p>COP-1 uses five weighted criteria: legibility (20%), understandability (30%), navigability (20%), currency (15%) and actionability (15%). Each is rated 0–10. The weighted total is expressed out of 100. For each criterion with at least two observable checks, the automatic draft rating is 10 × the fraction of observed checks that pass, rounded to a whole number. Unknown checks are excluded. The estimate cannot measure rendered contrast, actual user outcomes or current legal accuracy. Currency remains unscored until reviewed. A range includes all possible values for unrated criteria; it is not a statistical confidence interval.</p><p>Ratings are editable and review is self-attested. This is a proposed measurement standard, not an accessibility certification. <a href="https://github.com/henryeckersley/civic-optics-protocol/blob/main/protocol.md">Full scoring standard</a> · <a href="https://github.com/henryeckersley/civic-optics-protocol">Source code</a></p></details></main><footer>Civic Optics Protocol · Independent civic-information research</footer><script type="module" src="audit-ui.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic Optics: check a government website the way residents read it</title>
+<meta name="description" content="Enter a government web page. Civic Optics reads it and the pages around it, shows which resident questions go unanswered, and lets you rewrite the page while the score follows.">
+<meta property="og:title" content="Civic Optics">
+<meta property="og:description" content="See which resident questions a government web page leaves unanswered, and what to fix first.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://firstvote-index.vercel.app; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sign.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Civic Optics</a><nav aria-label="Main"><a href="#start" aria-current="page">Check a page</a><a href="firstvote/">Voting links</a><a href="#how">How it scores</a></nav></header>
+<main id="main">
+ <section id="start" class="start">
+  <div id="ask" class="sign">
+   <h1>See where your web page fails residents</h1>
+   <p class="lead">Enter a government web address. See what to fix first, rewrite it here, and watch the score change.</p>
+   <form id="form">
+    <label for="url">Web address</label>
+    <div class="field"><input id="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="www.yourcity.gov/permits" aria-describedby="error"><button id="go" type="submit">Check page</button></div>
+    <div id="road" aria-hidden="true" hidden></div>
+    <p id="error" class="error" role="alert"></p>
+    <div class="progress"><p id="progress" role="status"></p><button id="stop" type="button" class="link" hidden>Stop reading</button></div>
+   </form>
+  </div>
+  <figure class="optic">
+   <p id="lens" class="sign" role="status"></p>
+   <div class="lines">
+    <figcaption>What a resident hears in our sample permit page. Select a line.</figcaption>
+    <div id="optic">
+     <button type="button" data-plain="Get a permit before you build.">Any property owner or lessee intending to commence construction shall obtain a permit from the BSD prior to the commencement of said work.</button>
+     <button type="button" data-plain="It never says how long this takes." data-sign="yellow">Applications are reviewed by the BSD and the DRC in the order in which they are received.</button>
+     <button type="button" data-plain="Bring your form, two site plans and proof you own the home.">Applicants shall remit the completed application together with two copies of the site plan and proof of ownership.</button>
+     <button type="button" data-plain="This date has passed. Is it too late?" data-sign="red">The deadline for the storm repair fee waiver is September 30, 2024.</button>
+    </div>
+   </div>
+  </figure>
+  <p class="also"><button type="button" class="link" id="sample">See sample report</button><button type="button" class="link" id="new">Write a new page</button><button type="button" class="link" id="pasteOpen">Paste page HTML</button><label class="link filebtn">Open saved file<input type="file" id="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
+  <form id="paste" hidden><label for="html">HTML of the page</label><textarea id="html" rows="7" spellcheck="false"></textarea><button type="submit">Check this HTML</button></form>
+ </section>
+ <section id="report" hidden tabindex="-1"></section>
+ <section id="vote" class="ga" aria-labelledby="voteh"><div class="sign blue">
+  <div><h2 id="voteh">Official voting links for every state</h2><p>FirstVote takes voters straight to the right page to register, check their registration and find where to vote. Georgia also has links and scores for all 159 counties.</p></div>
+  <form action="firstvote/" method="get"><label for="homeState">State or territory</label><div class="field"><select id="homeState" name="state" required><option value="">Choose a state</option><option value="alabama">Alabama</option><option value="alaska">Alaska</option><option value="american-samoa">American Samoa</option><option value="arizona">Arizona</option><option value="arkansas">Arkansas</option><option value="california">California</option><option value="colorado">Colorado</option><option value="connecticut">Connecticut</option><option value="delaware">Delaware</option><option value="district-of-columbia">District of Columbia</option><option value="florida">Florida</option><option value="georgia">Georgia</option><option value="guam">Guam</option><option value="hawaii">Hawaii</option><option value="idaho">Idaho</option><option value="illinois">Illinois</option><option value="indiana">Indiana</option><option value="iowa">Iowa</option><option value="kansas">Kansas</option><option value="kentucky">Kentucky</option><option value="louisiana">Louisiana</option><option value="maine">Maine</option><option value="maryland">Maryland</option><option value="massachusetts">Massachusetts</option><option value="michigan">Michigan</option><option value="minnesota">Minnesota</option><option value="mississippi">Mississippi</option><option value="missouri">Missouri</option><option value="montana">Montana</option><option value="nebraska">Nebraska</option><option value="nevada">Nevada</option><option value="new-hampshire">New Hampshire</option><option value="new-jersey">New Jersey</option><option value="new-mexico">New Mexico</option><option value="new-york">New York</option><option value="north-carolina">North Carolina</option><option value="north-dakota">North Dakota</option><option value="northern-mariana-islands">Northern Mariana Islands</option><option value="ohio">Ohio</option><option value="oklahoma">Oklahoma</option><option value="oregon">Oregon</option><option value="pennsylvania">Pennsylvania</option><option value="puerto-rico">Puerto Rico</option><option value="rhode-island">Rhode Island</option><option value="south-carolina">South Carolina</option><option value="south-dakota">South Dakota</option><option value="tennessee">Tennessee</option><option value="texas">Texas</option><option value="u-s-virgin-islands">U.S. Virgin Islands</option><option value="utah">Utah</option><option value="vermont">Vermont</option><option value="virginia">Virginia</option><option value="washington">Washington</option><option value="west-virginia">West Virginia</option><option value="wisconsin">Wisconsin</option><option value="wyoming">Wyoming</option></select><button type="submit">Show voting links</button></div></form>
+ </div></section>
+ <section id="how" class="text">
+  <h2>How it scores</h2>
+  <p>The Civic Optics Protocol, version 2, runs <span id="checkCount">30</span> checks and looks for answers to eight questions residents ask. Each belongs to one of five criteria. A criterion’s score is the weighted share of its checks that pass. A site’s score is the average of its pages.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Checks by criterion"><table id="rubric"><thead><tr><th scope="col">Criterion</th><th scope="col" class="n">Weight</th><th scope="col">What is checked</th></tr></thead><tbody></tbody></table></div>
+  <div class="duo"><div><h3>What it cannot tell you</h3>
+  <p>Software can find a sentence that looks like an answer. It cannot tell whether the answer is right. It also cannot confirm that a page meets the law: automated tools catch only some accessibility problems. Each report ends with five checks for a person to do, and those count toward the score.</p></div>
+  <div><h3>The accessibility deadline</h3>
+  <p>State and local governments must meet WCAG 2.1 AA under the ADA web rule by <strong>April 26, 2027</strong> if they serve 50,000 people or more, and by <strong>April 26, 2028</strong> if they are smaller or a special district. See the <a href="https://www.ada.gov/resources/web-rule-first-steps/">Justice Department’s guide</a>. Checks tied to WCAG are marked in the report.</p></div></div>
+ </section>
+ <section id="blocked" class="text">
+  <h2>When a website blocks automated readers</h2>
+  <div class="duo"><div><p>On a computer, drag this button to your bookmarks bar. Open the page you want to check, then click the bookmark. The page goes from your browser straight to this one, not to a server. It also adds text contrast and size, which can only be measured in a browser.</p>
+  <p><a id="mark" class="mark" href="#blocked" draggable="true">Check with Civic Optics</a> <button type="button" id="copyMark">Copy bookmark address</button></p></div>
+  <p class="small">No bookmarks bar showing? Press Ctrl+Shift+B, or Command+Shift+B on a Mac. If you can’t drag, copy the address, add any bookmark, and paste it in as the address. Or save the page from your browser and drop the file on this one.</p></div>
+ </section>
+</main>
+<footer><p>An independent project by <a href="https://henryeckersley.github.io/">Henry Eckersley</a>. Free and <a href="https://github.com/henryeckersley/civic-optics-protocol">open source</a>.</p><p><a href="#blocked">Check a blocked page</a> <a href="https://github.com/henryeckersley/civic-optics-protocol#command-line">Use the command line</a> <a href="firstvote/georgia/">See Georgia county scores</a></p></footer>
+<noscript>This tool needs JavaScript.</noscript>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

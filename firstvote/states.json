@@ -1,0 +1,1201 @@
+{
+ "date": "2026-12-25",
+ "foundDate": "2026-12-25",
+ "states": [
+  {
+   "id": "alabama",
+   "name": "Alabama",
+   "code": "AL",
+   "links": {
+    "register": "https://www.sos.alabama.gov/alabama-votes/voter/register-to-vote",
+    "status": "https://myinfo.alabamavotes.gov/voterview",
+    "poll": "https://myinfo.alabamavotes.gov/voterview",
+    "mail": "https://www.sos.alabama.gov/alabama-votes/voter/absentee-voting",
+    "id": "https://sos.alabama.gov/alabama-votes/photo-voter-id",
+    "office": "https://www.sos.alabama.gov/alabama-votes"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "alaska",
+   "name": "Alaska",
+   "code": "AK",
+   "links": {
+    "register": "https://www.elections.alaska.gov/voter-information/#Reg",
+    "status": "https://myvoterportal.alaska.gov/",
+    "poll": "https://akelections.maps.arcgis.com/apps/webappviewer/index.html?id=579890d66c7e40ae9f7cc227d76669b1",
+    "mail": "https://www.elections.alaska.gov/voter-information/absentee-and-early-voting/",
+    "id": "https://www.elections.alaska.gov/voter-information/",
+    "office": "https://www.elections.alaska.gov/"
+   },
+   "opened": [
+    "register",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": [
+    "status"
+   ]
+  },
+  {
+   "id": "american-samoa",
+   "name": "American Samoa",
+   "code": "AS",
+   "links": {
+    "register": "https://vote.gov/register/american-samoa",
+    "office": "https://aselectionoffice.gov/"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "office"
+   ]
+  },
+  {
+   "id": "arizona",
+   "name": "Arizona",
+   "code": "AZ",
+   "links": {
+    "register": "https://azsos.gov/elections/voters/registering-vote",
+    "status": "https://my.arizona.vote/WhereToVote.aspx?s=individual",
+    "poll": "https://my.arizona.vote/WhereToVote.aspx?s=address",
+    "mail": "https://my.arizona.vote/Early/ApplicationLogin.aspx",
+    "id": "https://azsos.gov/elections/voters/voting-elections/id-person-voting",
+    "office": "https://azsos.gov/elections"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "status",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "arkansas",
+   "name": "Arkansas",
+   "code": "AR",
+   "links": {
+    "register": "https://www.sos.arkansas.gov/elections/voter-information/voter-registration-information",
+    "status": "https://www.voterview.ar-nova.org/voterview",
+    "poll": "https://www.voterview.ar-nova.org/",
+    "mail": "https://www.sos.arkansas.gov/elections/voter-information/absentee-voting",
+    "id": "https://www.sos.arkansas.gov/elections/voter-information/voter-registration-information/voting-in-arkansas",
+    "office": "https://www.sos.arkansas.gov/elections"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "california",
+   "name": "California",
+   "code": "CA",
+   "links": {
+    "register": "https://registertovote.ca.gov/",
+    "status": "https://voterstatus.sos.ca.gov/",
+    "poll": "https://www.sos.ca.gov/elections/polling-place/",
+    "mail": "https://www.sos.ca.gov/elections/voter-registration/vote-mail#vote-by-mail",
+    "id": "https://www.sos.ca.gov/elections/voting-resources/voting-california/what-bring/",
+    "office": "https://www.sos.ca.gov/elections"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "colorado",
+   "name": "Colorado",
+   "code": "CO",
+   "links": {
+    "register": "https://www.sos.state.co.us/voter/pages/pub/olvr/verifyNewVoter.xhtml",
+    "status": "https://www.sos.state.co.us/voter/pages/pub/olvr/findVoterReg.xhtml",
+    "poll": "https://www.sos.state.co.us/voter/pages/pub/olvr/findVoterReg.xhtml",
+    "mail": "https://www.sos.state.co.us/pubs/elections/FAQs/mailBallotsFAQ.html",
+    "id": "https://www.sos.state.co.us/pubs/elections/vote/acceptableFormsOfID.html",
+    "office": "https://www.sos.state.co.us/pubs/elections/main.html"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "connecticut",
+   "name": "Connecticut",
+   "code": "CT",
+   "links": {
+    "register": "https://portal.ct.gov/SOTS/Election-Services/Voter-Information/Voter-Registration-Information",
+    "status": "https://portaldir.ct.gov/sots/LookUp.aspx",
+    "poll": "https://www.dir.ct.gov/sots/LookUp.aspx",
+    "mail": "https://portal.ct.gov/SOTS/Election-Services/Voter-Information/Absentee-Voting",
+    "id": "https://portal.ct.gov/SOTS/Election-Services/FAQ/FAQ---Voter-Identification",
+    "office": "https://portal.ct.gov/sots/common-elements/v5-template---redesign/elections--voting--home-page"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "delaware",
+   "name": "Delaware",
+   "code": "DE",
+   "links": {
+    "register": "https://elections.delaware.gov/voter/votereg.shtml#how",
+    "status": "https://ivote.de.gov/voterview",
+    "poll": "https://ivote.de.gov/voterview",
+    "mail": "https://elections.delaware.gov/voter/absentee/",
+    "id": "https://elections.delaware.gov/public/faq/voting.shtml",
+    "office": "https://elections.delaware.gov/index.shtml"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "district-of-columbia",
+   "name": "District of Columbia",
+   "code": "DC",
+   "links": {
+    "register": "https://www.dcboe.org/voters/register-to-vote/register-update-voter-registration",
+    "status": "https://apps.dcboe.org/VRS",
+    "poll": "https://dcboe.org/voters/find-out-where-to-vote/vote-center-locator-tool",
+    "mail": "https://dcboe.org/voters/casting-your-vote/mail-ballot-request",
+    "id": "https://dcboe.org/faqs/early-voting-and-election-day",
+    "office": "https://dcboe.org/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "florida",
+   "name": "Florida",
+   "code": "FL",
+   "links": {
+    "register": "https://registertovoteflorida.gov/home",
+    "status": "https://registration.elections.myflorida.com/CheckVoterStatus",
+    "poll": "https://registration.elections.myflorida.com/",
+    "mail": "https://dos.myflorida.com/elections/for-voters/voting/vote-by-mail/",
+    "id": "https://dos.myflorida.com/elections/for-voters/voting/election-day-voting/",
+    "office": "https://www.dos.myflorida.com/elections/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "georgia",
+   "name": "Georgia",
+   "code": "GA",
+   "links": {
+    "register": "https://georgia.gov/register-vote",
+    "status": "https://mvp.sos.ga.gov/s/login/",
+    "poll": "https://mvp.sos.ga.gov/s/login/",
+    "mail": "https://georgia.gov/vote-absentee-ballot",
+    "id": "https://sos.ga.gov/page/georgia-voter-identification-requirements",
+    "office": "https://sos.ga.gov/elections-division-georgia-secretary-states-office"
+   },
+   "opened": [
+    "register",
+    "mail"
+   ],
+   "found": [
+    "status",
+    "poll",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "guam",
+   "name": "Guam",
+   "code": "GU",
+   "links": {
+    "register": "https://vote.gov/register/guam",
+    "office": "https://gec.guam.gov/"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "office"
+   ]
+  },
+  {
+   "id": "hawaii",
+   "name": "Hawaii",
+   "code": "HI",
+   "links": {
+    "register": "https://olvr.hawaii.gov/",
+    "status": "https://olvr.hawaii.gov/",
+    "poll": "https://elections.hawaii.gov/voting/voting-in-hawaii/",
+    "mail": "https://elections.hawaii.gov/voting/voting-in-hawaii/",
+    "id": "https://elections.hawaii.gov/voting/voting-in-hawaii/",
+    "office": "https://elections.hawaii.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "idaho",
+   "name": "Idaho",
+   "code": "ID",
+   "links": {
+    "register": "https://elections.sos.idaho.gov/ElectionLink/ElectionLink/ApplicationInstructions.aspx",
+    "status": "https://elections.sos.idaho.gov/ElectionLink/ElectionLink/VoterSearch.aspx",
+    "poll": "https://elections.sos.idaho.gov/ElectionLink/ElectionLink/ViewPollingLocation.aspx",
+    "mail": "https://voteidaho.gov/casting-your-ballot/#vote-early",
+    "id": "https://voteidaho.gov/guide-to-vote-in-person/",
+    "office": "https://voteidaho.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "illinois",
+   "name": "Illinois",
+   "code": "IL",
+   "links": {
+    "register": "https://ova.elections.il.gov/",
+    "status": "https://ova.elections.il.gov/RegistrationLookup.aspx",
+    "poll": "https://ova.elections.il.gov/PollingPlaceLookup.aspx",
+    "mail": "https://www.elections.il.gov/electionoperations/votingbymail.aspx",
+    "id": "https://www.elections.il.gov/Main/FAQ.aspx?MID=whDn5mxRbJU%3d&MFAQH=7fm7seT6Z57C0ZS041fSEpqzAyRc0qFWU8X5%2fKAmF3iBIyOKd0C3p4KeZ8Te8x1u#BEREP",
+    "office": "https://www.elections.il.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "indiana",
+   "name": "Indiana",
+   "code": "IN",
+   "links": {
+    "register": "https://www.in.gov/sos/elections/voter-information/register-to-vote/",
+    "status": "https://indianavoters.in.gov/",
+    "poll": "https://indianavoters.in.gov/PublicSite/PublicMain.aspx",
+    "mail": "https://www.in.gov/sos/elections/voter-information/ways-to-vote/absentee-voting",
+    "id": "https://www.in.gov/sos/elections/voter-information/photo-id-law/",
+    "office": "https://indianavoters.in.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa",
+   "code": "IA",
+   "links": {
+    "register": "https://sos.iowa.gov/voters/voter-registration",
+    "status": "https://sos.iowa.gov/voters/am-i-registered-vote",
+    "poll": "https://sos.iowa.gov/voters/am-i-registered-vote",
+    "mail": "https://sos.iowa.gov/voters/absentee-voting",
+    "id": "https://sos.iowa.gov/voters/voter-id-faq",
+    "office": "https://sos.iowa.gov/elections-voting"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "kansas",
+   "name": "Kansas",
+   "code": "KS",
+   "links": {
+    "register": "https://www.kdor.ks.gov/Apps/VoterReg/Default.aspx",
+    "status": "https://myvoteinfo.voteks.org/VoterView/",
+    "poll": "https://myvoteinfo.voteks.org/VoterView",
+    "mail": "https://sos.ks.gov/elections/voter-information.html",
+    "id": "https://sos.ks.gov/elections/photo-id.html",
+    "office": "https://sos.ks.gov/elections/elections.html"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "kentucky",
+   "name": "Kentucky",
+   "code": "KY",
+   "links": {
+    "register": "https://vrsws.sos.ky.gov/ovrweb/",
+    "status": "https://vrsws.sos.ky.gov/VIC/",
+    "poll": "https://vrsws.sos.ky.gov/VIC/",
+    "mail": "https://elect.ky.gov/Voters/Pages/Absentee-Voting.aspx",
+    "id": "https://elect.ky.gov/Frequently-Asked-Questions/Pages/Election-Day-Information.aspx",
+    "office": "https://elect.ky.gov/Pages/default.aspx"
+   },
+   "opened": [
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": [
+    "register",
+    "status",
+    "poll"
+   ]
+  },
+  {
+   "id": "louisiana",
+   "name": "Louisiana",
+   "code": "LA",
+   "links": {
+    "register": "https://www.sos.la.gov/elections-voting/register-to-vote",
+    "status": "https://voterportal.sos.la.gov/Home/VoterLogin",
+    "poll": "https://voterportal.sos.la.gov/",
+    "mail": "https://www.sos.la.gov/elections-voting/absentee-voting-faqs",
+    "id": "https://www.sos.la.gov/elections-voting/before-an-election-faqs#accordion-item-2e609ef6:~:text=Acceptable%20forms%20of%20photo%20ID",
+    "office": "https://www.sos.la.gov/elections-voting"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "maine",
+   "name": "Maine",
+   "code": "ME",
+   "links": {
+    "register": "https://www.maine.gov/sos/cec/elec/voter-info/votreg.html",
+    "status": "https://www1.maine.gov/portal/government/edemocracy/voter_lookup.php",
+    "poll": "https://www.maine.gov/portal/government/edemocracy/voter_lookup.php",
+    "mail": "https://www.maine.gov/sos/cec/elec/voter-info/absent.html",
+    "id": "https://www.maine.gov/sos/elections-voting/state-of-maine-voter-guide",
+    "office": "https://www.maine.gov/sos/elections-voting"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "maryland",
+   "name": "Maryland",
+   "code": "MD",
+   "links": {
+    "register": "https://www.elections.maryland.gov/voter_registration/index.html",
+    "status": "https://voterservices.elections.maryland.gov/VoterSearch",
+    "poll": "https://elections.maryland.gov/voting/where.html",
+    "mail": "https://elections.maryland.gov/voting/absentee.html",
+    "id": "https://elections.maryland.gov/voting/election_day_questions.html",
+    "office": "https://elections.maryland.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "massachusetts",
+   "name": "Massachusetts",
+   "code": "MA",
+   "links": {
+    "register": "https://www.sec.state.ma.us/divisions/elections/voter-resources/registering-to-vote.htm",
+    "status": "https://www.sec.state.ma.us/voterregistrationsearch/myvoterregstatus.aspx",
+    "poll": "https://www.sec.state.ma.us/WhereDoIVoteMA/WhereDoIVote",
+    "mail": "https://www.sec.state.ma.us/divisions/elections/voting-information/vote-by-mail.htm",
+    "id": "https://www.sec.state.ma.us/divisions/elections/voter-resources/when-where-how-do-i-vote.htm",
+    "office": "https://www.sec.state.ma.us/divisions/elections/elections-and-voting.htm"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "michigan",
+   "name": "Michigan",
+   "code": "MI",
+   "links": {
+    "register": "https://www.michigan.gov/sos/elections/voting/register-to-vote",
+    "status": "https://mvic.sos.state.mi.us/Voter/Index",
+    "poll": "https://mvic.sos.state.mi.us/Voter/index",
+    "mail": "https://vote.michigan.gov/Home/VoteAtHome/",
+    "id": "https://www.michigan.gov/sos/faqs/elections-and-campaign-finance/elections-and-voting",
+    "office": "https://www.michigan.gov/sos/elections"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "minnesota",
+   "name": "Minnesota",
+   "code": "MN",
+   "links": {
+    "register": "https://www.sos.mn.gov/elections-voting/register-to-vote/",
+    "status": "https://mnvotes.sos.mn.gov/voterstatuscheck/index",
+    "poll": "https://pollfinder.sos.state.mn.us/",
+    "mail": "https://www.sos.mn.gov/elections-voting/other-ways-to-vote/",
+    "id": "https://www.sos.mn.gov/elections-voting/election-day-voting/do-i-need-to-bring-id/",
+    "office": "https://www.sos.state.mn.us/elections-voting/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "mississippi",
+   "name": "Mississippi",
+   "code": "MS",
+   "links": {
+    "register": "https://www.sos.ms.gov/elections-voting/voter-registration-information",
+    "status": "https://www.msegov.com/sos/voter_registration/AmIRegistered",
+    "poll": "https://myelectionday.sos.state.ms.us/VoterOutreach/Pages/VOSearch.aspx",
+    "mail": "https://www.sos.ms.gov/yall-vote/absentee-voting-information",
+    "id": "https://msvoterid.ms.gov/",
+    "office": "https://www.sos.ms.gov/elections-voting"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "missouri",
+   "name": "Missouri",
+   "code": "MO",
+   "links": {
+    "register": "https://www.sos.mo.gov/elections/goVoteMissouri/register",
+    "status": "https://voteroutreach.sos.mo.gov/portal/",
+    "poll": "https://www.sos.mo.gov/elections/pollingplacelookup/",
+    "mail": "https://www.sos.mo.gov/elections/govotemissouri/howtovote#Absentee",
+    "id": "https://s1.sos.mo.gov/elections/goVoteMissouri/howtovote#forms",
+    "office": "https://www.sos.mo.gov/elections/"
+   },
+   "opened": [
+    "register",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": [
+    "status"
+   ]
+  },
+  {
+   "id": "montana",
+   "name": "Montana",
+   "code": "MT",
+   "links": {
+    "register": "https://votemt.gov/",
+    "status": "https://app.mt.gov/voterinfo/",
+    "poll": "https://app.mt.gov/voterinfo/",
+    "mail": "https://sos.mt.gov/elections/absentee",
+    "id": "https://sosmt.gov/elections/faq/#identification",
+    "office": "https://sosmt.gov/elections/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "nebraska",
+   "name": "Nebraska",
+   "code": "NE",
+   "links": {
+    "register": "https://sos.nebraska.gov/elections/registering-vote",
+    "status": "https://www.votercheck.necvr.ne.gov/VoterView/",
+    "poll": "https://www.votercheck.necvr.ne.gov/",
+    "mail": "https://sos.nebraska.gov/elections/early-voting",
+    "id": "https://sos.nebraska.gov/elections/election-day-faq",
+    "office": "https://www.nebraska.gov/featured/elections-voting/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "nevada",
+   "name": "Nevada",
+   "code": "NV",
+   "links": {
+    "register": "https://www.nvsos.gov/SOSVoterServices/start.aspx",
+    "status": "https://www.nvsos.gov/votersearch/",
+    "poll": "https://nvsos.gov/votersearch/",
+    "mail": "https://www.nvsos.gov/elections/election-resources/faqs",
+    "id": "https://www.nvsos.gov/sos/sos-information/office-facts/faqs-all-division/elections#472",
+    "office": "https://www.nvsos.gov/sos/elections"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "new-hampshire",
+   "name": "New Hampshire",
+   "code": "NH",
+   "links": {
+    "register": "https://www.sos.nh.gov/elections/register-vote",
+    "status": "https://app.sos.nh.gov/voterinformation",
+    "poll": "https://app.sos.nh.gov/statelistclerkandpolling",
+    "mail": "https://www.sos.nh.gov/elections/absentee-ballots",
+    "id": "https://www.sos.nh.gov/election-day-voting",
+    "office": "https://www.sos.nh.gov/elections/voters"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "new-jersey",
+   "name": "New Jersey",
+   "code": "NJ",
+   "links": {
+    "register": "https://nj.gov/state/elections/voter-registration.shtml",
+    "status": "https://voter.svrs.nj.gov/registration-check",
+    "poll": "https://www.state.nj.us/state/elections/vote-polling-location.shtml",
+    "mail": "https://www.state.nj.us/state/elections/vote-by-mail.shtml",
+    "id": "https://www.state.nj.us/state/elections/vote-faq.shtml",
+    "office": "https://www.nj.gov/state/elections/vote.shtml"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "new-mexico",
+   "name": "New Mexico",
+   "code": "NM",
+   "links": {
+    "register": "https://www.sos.nm.gov/voting-and-elections/voter-information-portal/voter-registration-information/",
+    "status": "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx",
+    "poll": "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx",
+    "mail": "https://www.sos.nm.gov/voting-and-elections/voter-information-portal/absentee-and-early-voting/",
+    "id": "https://www.sos.nm.gov/voting-and-elections/voting-faqs/voting/",
+    "office": "https://www.sos.nm.gov/voting-and-elections/"
+   },
+   "opened": [
+    "register",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": [
+    "status",
+    "poll"
+   ]
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "code": "NY",
+   "links": {
+    "register": "https://dmv.ny.gov/more-info/electronic-voter-registration-application",
+    "status": "https://voterlookup.elections.ny.gov/",
+    "poll": "https://voterlookup.elections.ny.gov/",
+    "mail": "https://www.elections.ny.gov/VotingAbsentee.html",
+    "id": "https://elections.ny.gov/voter-registration-process",
+    "office": "https://www.elections.ny.gov/"
+   },
+   "opened": [
+    "register"
+   ],
+   "found": [
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "north-carolina",
+   "name": "North Carolina",
+   "code": "NC",
+   "links": {
+    "register": "https://www.ncsbe.gov/Voters/Registering-to-Vote",
+    "status": "https://vt.ncsbe.gov/RegLkup/",
+    "poll": "https://vt.ncsbe.gov/PPLkup/",
+    "mail": "https://www.ncsbe.gov/Voting-Options/Absentee-Voting",
+    "id": "https://www.ncsbe.gov/voting/voter-id",
+    "office": "https://www.ncsbe.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "north-dakota",
+   "name": "North Dakota",
+   "code": "ND",
+   "links": {
+    "register": "https://www.sos.nd.gov/elections/voter",
+    "poll": "https://vip.sos.nd.gov/WhereToVote.aspx?tab=AddressandVotingTimes",
+    "mail": "https://vip.sos.nd.gov/absentee/Default.aspx",
+    "id": "https://www.sos.nd.gov/elections/voter/voting-north-dakota",
+    "office": "https://vip.sos.nd.gov/PortalList.aspx"
+   },
+   "opened": [
+    "register",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "northern-mariana-islands",
+   "name": "Northern Mariana Islands",
+   "code": "MP",
+   "links": {
+    "register": "https://vote.gov/register/northern-mariana-islands",
+    "office": "https://www.votecnmi.gov.mp/"
+   },
+   "opened": [
+    "office"
+   ],
+   "found": [
+    "register"
+   ]
+  },
+  {
+   "id": "ohio",
+   "name": "Ohio",
+   "code": "OH",
+   "links": {
+    "register": "https://olvr.ohiosos.gov/",
+    "status": "https://voterlookup.ohiosos.gov/",
+    "poll": "https://voterlookup.ohiosos.gov/",
+    "mail": "https://www.ohiosos.gov/elections/frequently-asked-questions#absentee-voting",
+    "id": "https://www.ohiosos.gov/elections/voter-ID-requirements",
+    "office": "https://www.ohiosos.gov/elections/"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "office"
+   ]
+  },
+  {
+   "id": "oklahoma",
+   "name": "Oklahoma",
+   "code": "OK",
+   "links": {
+    "register": "https://oklahoma.gov/elections/voter-registration/register-to-vote.html",
+    "status": "https://okvoterportal.okelections.us/",
+    "poll": "https://okvoterportal.okelections.us/",
+    "mail": "https://oklahoma.gov/elections/voters/absentee-voting.html",
+    "id": "https://oklahoma.gov/elections/voters/proof-of-identity.html",
+    "office": "https://oklahoma.gov/elections.html"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "oregon",
+   "name": "Oregon",
+   "code": "OR",
+   "links": {
+    "register": "https://sos.oregon.gov/elections/pages/registration.aspx?lang=en",
+    "status": "https://secure.sos.state.or.us/orestar/vr/showVoterSearch.do?lang=eng",
+    "poll": "https://sos.oregon.gov/voting/pages/drop-box-locator.aspx",
+    "mail": "https://sos.oregon.gov/elections/pages/voteinor.aspx",
+    "id": "https://sos.oregon.gov/elections/Pages/faq.aspx",
+    "office": "https://sos.oregon.gov/voting-elections/Pages/default.aspx"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "pennsylvania",
+   "name": "Pennsylvania",
+   "code": "PA",
+   "links": {
+    "register": "https://www.vote.pa.gov/Register-to-Vote/Pages/How-to-Register-to-Vote.aspx",
+    "status": "https://www.vote.pa.gov/Register-to-Vote/Pages/Check-Your-Voter-Registration-Status.aspx",
+    "poll": "https://www.pavoterservices.pa.gov/Pages/PollingPlaceInfo.aspx",
+    "mail": "https://www.vote.pa.gov/Voting-in-PA/Pages/Mail-and-Absentee-Ballot.aspx",
+    "id": "https://www.vote.pa.gov/Register-to-Vote/Pages/Voter-ID-for-First-Time-Voters.aspx",
+    "office": "https://www.dos.pa.gov/VotingElections/Pages/default.aspx"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "puerto-rico",
+   "name": "Puerto Rico",
+   "code": "PR",
+   "links": {
+    "register": "https://vote.gov/register/puerto-rico",
+    "office": "https://ww2.ceepur.org/"
+   },
+   "opened": [
+    "office"
+   ],
+   "found": [
+    "register"
+   ]
+  },
+  {
+   "id": "rhode-island",
+   "name": "Rhode Island",
+   "code": "RI",
+   "links": {
+    "register": "https://vote.sos.ri.gov/Home/RegistertoVote?ActiveFlag=1",
+    "status": "https://vote.sos.ri.gov/Home/UpdateVoterRecord?ActiveFlag=0",
+    "poll": "https://vote.sos.ri.gov/Home/PollingPlaces?ActiveFlag=2",
+    "mail": "https://vote.sos.ri.gov/Voter/VotebyMail",
+    "id": "https://vote.sos.ri.gov/Content/Pdfs/voter_id_information.pdf",
+    "office": "https://vote.sos.ri.gov/"
+   },
+   "opened": [
+    "id"
+   ],
+   "found": [
+    "status",
+    "poll",
+    "mail",
+    "office"
+   ]
+  },
+  {
+   "id": "south-carolina",
+   "name": "South Carolina",
+   "code": "SC",
+   "links": {
+    "register": "https://scvotes.gov/voters/register-to-vote/",
+    "status": "https://vrems.scvotes.sc.gov/Voter/Login?PageMode=VoterInformation",
+    "poll": "https://vrems.scvotes.sc.gov/Voter/Login?PageMode=PollingPlace",
+    "mail": "https://scvotes.gov/voters/absentee-voting/",
+    "id": "https://scvotes.gov/voters/photo-id-requirements/",
+    "office": "https://www.scvotes.org/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "south-dakota",
+   "name": "South Dakota",
+   "code": "SD",
+   "links": {
+    "register": "https://sdsos.gov/elections-voting/voting/register-to-vote/default.aspx",
+    "status": "https://vip.sdsos.gov/viplogin.aspx",
+    "poll": "https://vip.sdsos.gov/VIPLogin.aspx",
+    "mail": "https://sdsos.gov/elections-voting/voting/absentee-voting.aspx",
+    "id": "https://sdsos.gov/elections-voting/voting/default.aspx",
+    "office": "https://sdsos.gov/elections-voting/default.aspx"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "tennessee",
+   "name": "Tennessee",
+   "code": "TN",
+   "links": {
+    "register": "https://sos.tn.gov/products/elections/how-do-i-register-vote",
+    "status": "https://tnmap.tn.gov/voterlookup/",
+    "poll": "https://tnmap.tn.gov/voterlookup/",
+    "mail": "https://sos.tn.gov/products/elections/absentee-voting",
+    "id": "https://sos.tn.gov/products/elections/what-id-required-when-voting",
+    "office": "https://sos.tn.gov/elections"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "texas",
+   "name": "Texas",
+   "code": "TX",
+   "links": {
+    "register": "https://www.votetexas.gov/register-to-vote/index.html",
+    "status": "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do",
+    "poll": "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do",
+    "mail": "https://www.votetexas.gov/voting/early-voting.html",
+    "id": "https://www.votetexas.gov/faq/index.html",
+    "office": "https://www.sos.state.tx.us/elections/index.shtml"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "u-s-virgin-islands",
+   "name": "U.S. Virgin Islands",
+   "code": "VI",
+   "links": {
+    "register": "https://vote.gov/register/us-virgin-islands",
+    "office": "https://vivote.gov/"
+   },
+   "opened": [
+    "office"
+   ],
+   "found": [
+    "register"
+   ]
+  },
+  {
+   "id": "utah",
+   "name": "Utah",
+   "code": "UT",
+   "links": {
+    "register": "https://secure.utah.gov/voterreg/index.html",
+    "status": "https://votesearch.utah.gov/voter-search/search/search-by-voter/voter-info",
+    "poll": "https://votesearch.utah.gov/voter-search/search/search-by-address/how-and-where-can-i-vote",
+    "mail": "https://vote.utah.gov/securing-your-mail-ballot/",
+    "id": "https://vote.utah.gov/voter-id-requirements/",
+    "office": "https://vote.utah.gov/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "code": "VT",
+   "links": {
+    "register": "https://sos.vermont.gov/elections/voters/registration/",
+    "status": "https://mvp.vermont.gov/",
+    "poll": "https://mvp.vermont.gov/",
+    "mail": "https://sos.vermont.gov/elections/voters/early-absentee-voting/",
+    "id": "https://sos.vermont.gov/elections/voters/voter-faqs/",
+    "office": "https://sos.vermont.gov/elections/"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "virginia",
+   "name": "Virginia",
+   "code": "VA",
+   "links": {
+    "register": "https://www.elections.virginia.gov/registration/how-to-register/",
+    "status": "https://www.elections.virginia.gov/registration/view-your-info/",
+    "poll": "https://vote.elections.virginia.gov/VoterInformation/Lookup/polling",
+    "mail": "https://www.elections.virginia.gov/casting-a-ballot/absentee-voting/",
+    "id": "https://www.elections.virginia.gov/registration/voterid/",
+    "office": "https://www.elections.virginia.gov/contact-us/"
+   },
+   "opened": [],
+   "found": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "office"
+   ]
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "code": "WA",
+   "links": {
+    "register": "https://www.sos.wa.gov/elections/voters/voter-registration/register-vote-washington",
+    "status": "https://voter.votewa.gov/WhereToVote.aspx",
+    "poll": "https://voter.votewa.gov/WhereToVote.aspx",
+    "mail": "https://www.sos.wa.gov/elections/faq_vote_by_mail.aspx",
+    "id": "https://www.sos.wa.gov/elections/voters/helpful-information/frequently-asked-questions-about-elections",
+    "office": "https://www.sos.wa.gov/elections"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "west-virginia",
+   "name": "West Virginia",
+   "code": "WV",
+   "links": {
+    "register": "https://ovr.sos.wv.gov/Register/Landing",
+    "status": "https://apps.sos.wv.gov/Elections/Voter/AmIRegisteredToVote",
+    "poll": "https://apps.sos.wv.gov/elections/voter/index.aspx",
+    "mail": "https://sos.wv.gov/absentee-voting-information",
+    "id": "https://sos.wv.gov/be-registered-and-ready",
+    "office": "https://sos.wv.gov/elections/pages/default.aspx"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  },
+  {
+   "id": "wisconsin",
+   "name": "Wisconsin",
+   "code": "WI",
+   "links": {
+    "register": "https://elections.wi.gov/Register",
+    "status": "https://myvote.wi.gov/en-us/My-Voter-Info",
+    "poll": "https://myvote.wi.gov/en-us/find-my-polling-place",
+    "mail": "https://myvote.wi.gov/en-us/Vote-Absentee-By-Mail",
+    "id": "https://elections.wi.gov/photo-id-frequently-asked-questions",
+    "office": "https://myvote.wi.gov/en-us/"
+   },
+   "opened": [
+    "poll"
+   ],
+   "found": [
+    "register",
+    "status",
+    "mail",
+    "id",
+    "office"
+   ]
+  },
+  {
+   "id": "wyoming",
+   "name": "Wyoming",
+   "code": "WY",
+   "links": {
+    "register": "https://sos.wyo.gov/Elections/State/RegisteringToVote.aspx",
+    "status": "https://sos.wyo.gov/Elections/State/RegisteringToVote.aspx",
+    "poll": "https://soswy.state.wy.us/Elections/PollPlace/Default.aspx",
+    "mail": "https://soswy.state.wy.us/Elections/AbsenteeVoting.aspx",
+    "id": "https://soswy.state.wy.us/faqs.aspx?root=ELEC",
+    "office": "https://sos.wyo.gov/Elections/Default.aspx"
+   },
+   "opened": [
+    "register",
+    "status",
+    "poll",
+    "mail",
+    "id",
+    "office"
+   ],
+   "found": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstVote: official voting links for every state | Civic Optics</title>
+<meta name="description" content="Pick your state and go straight to its official pages: register to vote, check your registration, find your polling place, vote early or by mail, and see which ID to bring.">
+<meta property="og:title" content="FirstVote, by Civic Optics">
+<meta property="og:description" content="Official voting links for every state, on one page.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="states.json" as="fetch" crossorigin>
+<link rel="preload" href="us-map.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="../sign.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="../"><img src="../icon.svg" alt="" width="34" height="34">Civic Optics</a><nav aria-label="Main"><a href="../#start">Check a page</a><a href="./" aria-current="page">Voting links</a><a href="../#how">How it scores</a></nav></header>
+<main id="main">
+ <section class="start national" aria-labelledby="h1">
+  <div class="pick sign blue">
+   <h1 id="h1">Official voting links for every state</h1>
+   <p>Register, check your registration, find your polling place and see which ID to bring.</p>
+   <form id="find">
+    <label for="state">Your state or territory</label>
+    <div class="field"><select id="state" name="state" aria-describedby="findError"><option value="">Choose a state</option></select><button type="submit">Show links</button></div>
+    <p id="findError" class="error" role="alert"></p>
+   </form>
+  </div>
+  <figure class="us" id="us"></figure>
+ </section>
+ <section id="result" class="result" hidden tabindex="-1"></section>
+ <section id="georgia" aria-labelledby="gah">
+  <h2 id="gah">Georgia, county by county</h2>
+  <div class="prose"><p>In Georgia, FirstVote goes further. It read the election pages of all 159 counties it could open, and links each voting task to the county’s own page when there is one. Election offices get a score and a list of what to fix.</p>
+  <p><a href="georgia/">Open the Georgia county map</a></p></div>
+ </section>
+ <section id="sources" aria-labelledby="sh">
+  <h2 id="sh">Where the links come from</h2>
+  <div class="prose"><p id="sourceNote">The links are the ones states give the National Association of Secretaries of State for its <a href="https://www.nass.org/can-I-vote">Can I Vote</a> site, plus the election offices listed by <a href="https://www.usa.gov/state-election-office">USAGov</a>. We replaced links that led to the wrong page or an old address. Each state’s card says how we confirmed its links. Links in Spanish, and registration links for the territories, go to <a href="https://vote.gov/">vote.gov</a>, the federal government’s voter registration site.</p>
+  <p>Rules and dates change. The state’s page is right if it disagrees with anything here. Found a wrong link? <a href="https://github.com/henryeckersley/civic-optics-protocol/issues/new">Report it</a> with the state name.</p></div>
+ </section>
+</main>
+<footer><p>An independent project by <a href="https://henryeckersley.github.io/">Henry Eckersley</a>. Not a government website.</p></footer>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>This page needs JavaScript. For voting links, go to vote.gov or nass.org/can-I-vote.</noscript>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

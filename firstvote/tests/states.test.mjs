@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {TASKS,rows,html,text,find,validate,spanish,confirmed} from '../states-core.mjs';
+const json=async f=>JSON.parse(await readFile(new URL(f,import.meta.url),'utf8')),data=validate(await json('../states.json'));
+test('50 states and DC have every task; territories have an election office',()=>{const full=data.states.filter(s=>rows(s).length>=5);assert.equal(full.length,51);assert.deepEqual(full.filter(s=>rows(s).length<TASKS.length).map(s=>s.name),['North Dakota']);assert.deepEqual(data.states.filter(s=>rows(s).length<3).map(s=>s.code).sort(),['AS','GU','MP','PR','VI'])});
+test('links stay on state sites',()=>{const odd=data.states.flatMap(s=>rows(s).filter(r=>!/\.(?:gov|us|org|com|vote|mp)$/.test(new URL(r.url).hostname)||/usa\.gov|nass\.org|vote\.nyc/.test(r.url)).map(r=>s.name+' '+r.url));assert.deepEqual(odd,[])});
+test('a state is found by id, name or code',()=>{for(const q of ['new-york','New York','ny'])assert.equal(find(data,q).name,'New York');assert.equal(find(data,'zz'),null);assert.equal(find(data,''),null)});
+test('North Dakota is not told to register',()=>assert.match(rows(find(data,'ND'))[0].label,/no registration needed/));
+test('copied text and HTML carry every link',()=>{const s=find(data,'OH');for(const r of rows(s)){assert.ok(text(s,'x').includes(r.url));assert.ok(html(s).includes(r.label))}});
+test('every state is on the map and in the home page list',async()=>{const m=await json('../us-map.json'),home=await readFile(new URL('../../index.html',import.meta.url),'utf8');for(const n of Object.keys(m.states))assert.ok(find(data,n),n);assert.equal(Object.keys(m.states).length,51);for(const s of data.states)assert.ok(home.includes(`<option value="${s.id}">${s.name}</option>`),s.name)});
+test('every place has a Spanish page',()=>{assert.equal(spanish(find(data,'NY')),'https://vote.gov/es/registrar/new-york');assert.equal(spanish(find(data,'VI')),'https://vote.gov/es/registrar/vi/')});
+test('each card says how its links were confirmed and names the rest',()=>{const d={date:'D',foundDate:'F'},s=(opened,found)=>confirmed({id:'x',name:'Utah',links:{register:'a',poll:'b',office:'c'},opened,found},d,x=>x);
+ assert.equal(s(['register','poll','office'],[]),'All 3 links opened when we tested them on D.');
+ assert.equal(s([],['register','poll','office']),'Utah’s sites block automated tests. We found all 3 links in web search results on F.');
+ assert.equal(s(['register'],['office']),'1 of 3 links opened when we tested them on D. 1 more is on a site that blocks automated tests. We found it in web search results on F. Not confirmed, so open it before you share: find where to vote.');
+ assert.equal(s([],[]),'Not confirmed, so open them before you share: register to vote; find where to vote; contact the election office.');
+ const open=data.states.flatMap(s=>rows(s).filter(r=>!s.opened.includes(r.id)&&!s.found.includes(r.id)));assert.ok(open.length<=20,'unconfirmed '+open.length)});

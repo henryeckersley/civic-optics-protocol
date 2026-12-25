@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
     steps:
@@ -21,19 +21,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Run deterministic checks
         run: |
-          node --test tests/*.test.mjs
-          python -m unittest discover -s tests -p 'test_*.py'
+          npm ci --ignore-scripts
+          npm test
       - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: |
-          mkdir -p _site/audits
-          cp index.html unified-core.mjs protocol.html audit-ui.css audit-ui.mjs audit-engine.mjs scan.html workbench.html core.mjs README.md protocol.md PRODUCT.md audit-template.md _site/
-          cp audits/sample_audit.md _site/audits/
+          mkdir -p _site
+          cp -r index.html app.mjs checks.mjs site.mjs view.mjs editor.mjs dom.mjs capture.mjs sign.css styles.css icon.svg fonts example protocol.md _site/
+          mkdir -p _site/firstvote/georgia
+          (cd firstvote && cp index.html styles.css ui.mjs states-core.mjs states.json us-map.json ../_site/firstvote/)
+          (cd firstvote/georgia && cp index.html index-ui.mjs index-core.mjs index-data.json map.json ../../_site/firstvote/georgia/)
+          # Old addresses lead to the tool.
+          cp redirect.html _site/protocol.html
+          cp redirect.html _site/scan.html
+          cp redirect.html _site/workbench.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

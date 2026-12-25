@@ -1,0 +1,1450 @@
+{
+ "population_source": "U.S. Census Bureau, Vintage 2025 county population estimates (July 1, 2025)",
+ "counties": [
+  {
+   "id": "appling",
+   "name": "Appling",
+   "fips": "13001",
+   "population": 19100,
+   "home": "https://applingcountyga.org/",
+   "entry": "https://applingcountyga.org/?page_id=149"
+  },
+  {
+   "id": "atkinson",
+   "name": "Atkinson",
+   "fips": "13003",
+   "population": 8454,
+   "home": "https://atkinsoncounty.org/",
+   "entry": "https://atkinsoncounty.org/board-of-elections/"
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "fips": "13005",
+   "population": 11070,
+   "home": "https://baconcounty.org/",
+   "entry": "https://baconcounty.org/voter-registration.php"
+  },
+  {
+   "id": "baker",
+   "name": "Baker",
+   "fips": "13007",
+   "population": 2725,
+   "home": "https://www.bakercountyga.com/",
+   "entry": "https://www.bakercountyga.com/board-of-elections"
+  },
+  {
+   "id": "baldwin",
+   "name": "Baldwin",
+   "fips": "13009",
+   "population": 44029,
+   "home": "https://www.baldwincountyga.com/",
+   "entry": "https://www.baldwincountyga.com/1275/Voting-Elections"
+  },
+  {
+   "id": "banks",
+   "name": "Banks",
+   "fips": "13011",
+   "population": 21273,
+   "home": "https://www.bankscountyga.org/",
+   "entry": "https://www.bankscountyga.org/voter-registration"
+  },
+  {
+   "id": "barrow",
+   "name": "Barrow",
+   "fips": "13013",
+   "population": 99773,
+   "home": "https://www.barrowga.org/",
+   "entry": "https://www.barrowga.org/215/Elections-Voter-Registration",
+   "also": [
+    "https://www.barrowga.org/370/Board-of-Elections-Registration",
+    "https://www.barrowga.org/370/Board-of-Elections-Voter-Registration"
+   ]
+  },
+  {
+   "id": "bartow",
+   "name": "Bartow",
+   "fips": "13015",
+   "population": 120800,
+   "home": "https://www.bartowcountyga.gov/",
+   "entry": "https://www.bartowcountyga.gov/departments/elections/index.php"
+  },
+  {
+   "id": "ben-hill",
+   "name": "Ben Hill",
+   "fips": "13017",
+   "population": 17099,
+   "home": "https://www.benhillcounty-ga.gov/",
+   "entry": "https://www.benhillcounty-ga.gov/business-directory/elections/"
+  },
+  {
+   "id": "berrien",
+   "name": "Berrien",
+   "fips": "13019",
+   "population": 18932,
+   "home": "https://berriencountygeorgia.com/",
+   "entry": "https://berriencountygeorgia.com/elections/"
+  },
+  {
+   "id": "bibb",
+   "name": "Bibb",
+   "fips": "13021",
+   "population": 157556,
+   "home": "https://www.maconbibb.us/",
+   "entry": "https://www.maconbibb.us/board-of-elections/"
+  },
+  {
+   "id": "bleckley",
+   "name": "Bleckley",
+   "fips": "13023",
+   "population": 12866,
+   "home": "https://bleckley.org/",
+   "entry": "https://bleckley.org/board-of-elections-and-registration/"
+  },
+  {
+   "id": "brantley",
+   "name": "Brantley",
+   "fips": "13025",
+   "population": 18936,
+   "home": "https://brantleycounty-ga.gov/",
+   "entry": "https://brantleycounty-ga.gov/boardofelections"
+  },
+  {
+   "id": "brooks",
+   "name": "Brooks",
+   "fips": "13027",
+   "population": 16101,
+   "home": "https://brookscountyga.gov/",
+   "entry": "https://brookscountyga.gov/elections"
+  },
+  {
+   "id": "bryan",
+   "name": "Bryan",
+   "fips": "13029",
+   "population": 52062,
+   "home": "https://www.bryancountyga.gov/",
+   "entry": "https://www.bryancountyga.gov/government/departments-a-g/elections"
+  },
+  {
+   "id": "bulloch",
+   "name": "Bulloch",
+   "fips": "13031",
+   "population": 86949,
+   "home": "https://bullochcounty.net/",
+   "entry": "https://bullochcounty.net/elections/"
+  },
+  {
+   "id": "burke",
+   "name": "Burke",
+   "fips": "13033",
+   "population": 24408,
+   "home": "https://www.burkecounty-ga.gov/",
+   "entry": "https://www.burkecounty-ga.gov/departments/board_of_elections_and_registration.php"
+  },
+  {
+   "id": "butts",
+   "name": "Butts",
+   "fips": "13035",
+   "population": 27218,
+   "home": "https://buttscountyga.com/",
+   "entry": "https://buttscountyga.com/departments-county/elections/"
+  },
+  {
+   "id": "calhoun",
+   "name": "Calhoun",
+   "fips": "13037",
+   "population": 5413,
+   "home": "https://calhouncountyga.com/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "camden",
+   "name": "Camden",
+   "fips": "13039",
+   "population": 60143,
+   "home": "https://www.camdencountyga.gov/",
+   "entry": "https://www.camdencountyga.gov/198/Elections-Registration"
+  },
+  {
+   "id": "candler",
+   "name": "Candler",
+   "fips": "13043",
+   "population": 11275,
+   "home": "https://www.candlerco-ga.gov/",
+   "entry": "https://www.candlerco-ga.gov/1203/Elections-Voter-Registrar"
+  },
+  {
+   "id": "carroll",
+   "name": "Carroll",
+   "fips": "13045",
+   "population": 131036,
+   "home": "https://www.carrollcountyga.gov/",
+   "entry": "https://www.carrollcountyga.gov/543/Voter-Registration"
+  },
+  {
+   "id": "catoosa",
+   "name": "Catoosa",
+   "fips": "13047",
+   "population": 69628,
+   "home": "https://www.catoosacountyga.gov/",
+   "entry": "https://www.catoosacountyga.gov/government/elections-board"
+  },
+  {
+   "id": "charlton",
+   "name": "Charlton",
+   "fips": "13049",
+   "population": 13121,
+   "home": "https://www.charltoncountyga.us/",
+   "entry": "https://www.charltoncountyga.us/263/Elections-and-Voter-Registration",
+   "also": [
+    "https://www.charltoncountyga.us/265/Voter-Registration",
+    "https://www.charltoncountyga.us/366/Upcoming-Elections"
+   ]
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham",
+   "fips": "13051",
+   "population": 311855,
+   "home": "https://www.chathamcountyga.gov/",
+   "entry": "https://elections.chathamcountyga.gov/",
+   "also": [
+    "https://voter.chathamcountyga.gov/"
+   ]
+  },
+  {
+   "id": "chattahoochee",
+   "name": "Chattahoochee",
+   "fips": "13053",
+   "population": 8465,
+   "home": "https://ugoccc.com/",
+   "entry": "https://ugoccc.com/board-of-elections"
+  },
+  {
+   "id": "chattooga",
+   "name": "Chattooga",
+   "fips": "13055",
+   "population": 25300,
+   "home": "https://www.chattoogacounty.gov/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "cherokee",
+   "name": "Cherokee",
+   "fips": "13057",
+   "population": 299273,
+   "home": "https://www.cherokeecountyga.gov/",
+   "entry": "https://cherokeegavotes.com/",
+   "also": [
+    "https://www.cherokeecountyga.gov/Voter-Registration/"
+   ]
+  },
+  {
+   "id": "clarke",
+   "name": "Clarke",
+   "fips": "13059",
+   "population": 129921,
+   "home": "https://www.accgov.com/",
+   "entry": "https://www.accgov.com/241/Voter-Registration",
+   "also": [
+    "https://www.accgov.com/293/Board-of-Elections"
+   ]
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "fips": "13061",
+   "population": 2815,
+   "home": "https://www.claycountyga.net/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "clayton",
+   "name": "Clayton",
+   "fips": "13063",
+   "population": 297471,
+   "home": "https://www.claytoncountyga.gov/",
+   "entry": "https://www.claytoncountyga.gov/government/elections-and-registration/"
+  },
+  {
+   "id": "clinch",
+   "name": "Clinch",
+   "fips": "13065",
+   "population": 6847,
+   "home": "https://clinchcountyga.gov/index.html",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "cobb",
+   "name": "Cobb",
+   "fips": "13067",
+   "population": 793345,
+   "home": "https://www.cobbcounty.gov/",
+   "entry": "https://www.cobbcounty.gov/elections"
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "fips": "13069",
+   "population": 44407,
+   "home": "https://www.coffeecounty-ga.gov/",
+   "entry": "https://www.coffeecounty-ga.gov/departments/elections/index.php"
+  },
+  {
+   "id": "colquitt",
+   "name": "Colquitt",
+   "fips": "13071",
+   "population": 47438,
+   "home": "http://www.colquittcountyga.gov/",
+   "entry": "http://www.colquittcountyga.gov/elections/",
+   "also": [
+    "http://www.ccboc.com/elections/",
+    "https://www.colquittcountyga.gov/departments/elections_supervisor/index.php"
+   ]
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia",
+   "fips": "13073",
+   "population": 169189,
+   "home": "https://www.columbiacountyga.gov/",
+   "entry": "https://www.columbiacountyga.gov/318/Board-of-Elections"
+  },
+  {
+   "id": "cook",
+   "name": "Cook",
+   "fips": "13075",
+   "population": 18232,
+   "home": "https://cookcountyga.us/",
+   "entry": "https://cookcountyga.us/departments-and-offices/elections-office/"
+  },
+  {
+   "id": "coweta",
+   "name": "Coweta",
+   "fips": "13077",
+   "population": 160240,
+   "home": "https://www.coweta.ga.us/",
+   "entry": "https://www.coweta.ga.us/164/Elections-Voter-Registration",
+   "also": [
+    "https://www.coweta.ga.us/324/Voting",
+    "https://www.coweta.ga.us/327/Election-Day"
+   ]
+  },
+  {
+   "id": "crawford",
+   "name": "Crawford",
+   "fips": "13079",
+   "population": 12206,
+   "home": "https://www.crawfordcountyga.org/",
+   "entry": "https://www.crawfordcountyga.org/elections-and-registration/"
+  },
+  {
+   "id": "crisp",
+   "name": "Crisp",
+   "fips": "13081",
+   "population": 19237,
+   "home": "https://crispcounty.com/",
+   "entry": "https://crispcounty.com/elections-voter-registration"
+  },
+  {
+   "id": "dade",
+   "name": "Dade",
+   "fips": "13083",
+   "population": 16154,
+   "home": "https://www.dadecounty-ga.gov/",
+   "entry": "https://www.dadecounty-ga.gov/241/Elections-Voting"
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "fips": "13085",
+   "population": 35365,
+   "home": "https://www.dawsoncountyga.gov/",
+   "entry": "https://www.dawsonelections.com/",
+   "also": [
+    "https://www.dawsoncountyga.gov/201/Elections-Voter-Registration",
+    "https://www.dawsoncountyga.gov/414/Elections-Registration-Board",
+    "https://www.dawsoncountyga.gov/219/Voting-Guide"
+   ]
+  },
+  {
+   "id": "decatur",
+   "name": "Decatur",
+   "fips": "13087",
+   "population": 29432,
+   "home": "https://www.decaturcountyga.gov/",
+   "entry": "https://www.decaturcountyga.gov/departments-agencies/elections-office/"
+  },
+  {
+   "id": "dekalb",
+   "name": "DeKalb",
+   "fips": "13089",
+   "population": 774394,
+   "home": "https://dekalbcountyga.gov/",
+   "entry": "https://dekalbcountyga.gov/departments/voter-registration-and-elections"
+  },
+  {
+   "id": "dodge",
+   "name": "Dodge",
+   "fips": "13091",
+   "population": 19663,
+   "home": "https://dodgecountyga.com/",
+   "entry": "https://dodgecountyga.com/elections/"
+  },
+  {
+   "id": "dooly",
+   "name": "Dooly",
+   "fips": "13093",
+   "population": 11156,
+   "home": "https://doolycountyga.gov/",
+   "entry": "https://doolycountyga.gov/elections"
+  },
+  {
+   "id": "dougherty",
+   "name": "Dougherty",
+   "fips": "13095",
+   "population": 82616,
+   "home": "https://www.dougherty.ga.us/Home",
+   "entry": "https://www.dougherty.ga.us/Government/Dougherty-County-Departments/Voter-Registration-and-Elections",
+   "also": [
+    "https://www.dougherty.ga.us/Government/Dougherty-County-Departments/Voter-Registration-and-Elections/Current-Election"
+   ]
+  },
+  {
+   "id": "douglas",
+   "name": "Douglas",
+   "fips": "13097",
+   "population": 154293,
+   "home": "https://www.douglascountyga.gov/",
+   "entry": "https://www.douglascountyga.gov/274/Elections-Voter-Registration"
+  },
+  {
+   "id": "early",
+   "name": "Early",
+   "fips": "13099",
+   "population": 10455,
+   "home": "https://www.earlycountyga.gov/",
+   "entry": "https://www.earlycountyga.gov/elections"
+  },
+  {
+   "id": "echols",
+   "name": "Echols",
+   "fips": "13101",
+   "population": 3685,
+   "home": "https://echolscountyga.com/",
+   "entry": "https://echolscountyga.com/departments/registrar-vote/",
+   "also": [
+    "https://echolscountyga.com/registrar-vote/echols-county-board-of-elections-and-registration/"
+   ]
+  },
+  {
+   "id": "effingham",
+   "name": "Effingham",
+   "fips": "13103",
+   "population": 74397,
+   "home": "https://www.effinghamcounty.org/",
+   "entry": "https://www.effinghamcounty.org/248/Elections-Registration"
+  },
+  {
+   "id": "elbert",
+   "name": "Elbert",
+   "fips": "13105",
+   "population": 20072,
+   "home": "https://www.elbertga.us/",
+   "entry": "https://www.elbertga.us/elections-registration.php"
+  },
+  {
+   "id": "emanuel",
+   "name": "Emanuel",
+   "fips": "13107",
+   "population": 23147,
+   "home": "https://www.emanuelco-ga.gov/",
+   "entry": "https://www.emanuelco-ga.gov/151/Elections-and-Voter-Registration",
+   "also": [
+    "https://www.emanuelco-ga.gov/333/Board-of-Elections",
+    "https://www.emanuelco-ga.gov/335/Voting-Maps"
+   ]
+  },
+  {
+   "id": "evans",
+   "name": "Evans",
+   "fips": "13109",
+   "population": 11028,
+   "home": "https://evanscounty.org/",
+   "entry": "https://evanscounty.org/departments/elections/"
+  },
+  {
+   "id": "fannin",
+   "name": "Fannin",
+   "fips": "13111",
+   "population": 26111,
+   "home": "https://fannincountyga.com/",
+   "entry": "https://fannincountyga.com/board-of-elections/"
+  },
+  {
+   "id": "fayette",
+   "name": "Fayette",
+   "fips": "13113",
+   "population": 125156,
+   "home": "https://www.fayettecountyga.gov/",
+   "entry": "https://www.fayettecountyga.gov/departments/elections/index.php",
+   "also": [
+    "https://www.fayettecountyga.gov/government/boards_commissions/board_of_elections/index.php",
+    "https://www.fayettecountyga.gov/departments/elections/voting.php",
+    "https://www.fayettecountyga.gov/departments/elections/election_maps.php"
+   ]
+  },
+  {
+   "id": "floyd",
+   "name": "Floyd",
+   "fips": "13115",
+   "population": 101378,
+   "home": "https://www.floydcountyga.gov/",
+   "entry": "https://www.floydcountyga.gov/elections/index.php"
+  },
+  {
+   "id": "forsyth",
+   "name": "Forsyth",
+   "fips": "13117",
+   "population": 282805,
+   "home": "https://www.forsythco.com/",
+   "entry": "https://www.forsythco.com/government/departments/voter-registrations-elections/",
+   "also": [
+    "https://www.forsythco.com/government/departments/voter-registrations-elections/current-upcoming-elections/"
+   ]
+  },
+  {
+   "id": "franklin",
+   "name": "Franklin",
+   "fips": "13119",
+   "population": 25948,
+   "home": "https://www.franklincountyga.gov/",
+   "entry": "https://www.franklincountyga.gov/1301/Elections-Registration"
+  },
+  {
+   "id": "fulton",
+   "name": "Fulton",
+   "fips": "13121",
+   "population": 1098791,
+   "home": "https://www.fultoncountyga.gov/",
+   "entry": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections",
+   "also": [
+    "https://www.fultoncountyga.gov/Inside-Fulton-County/Fulton-County-Departments/Registration-and-Elections/Voter-Registration"
+   ]
+  },
+  {
+   "id": "gilmer",
+   "name": "Gilmer",
+   "fips": "13123",
+   "population": 33894,
+   "home": "https://gilmercounty-ga.gov/",
+   "entry": "https://gilmercounty-ga.gov/voter-registration/"
+  },
+  {
+   "id": "glascock",
+   "name": "Glascock",
+   "fips": "13125",
+   "population": 3141,
+   "home": "https://www.glascockcountyga.com/",
+   "entry": null,
+   "note": "blocked"
+  },
+  {
+   "id": "glynn",
+   "name": "Glynn",
+   "fips": "13127",
+   "population": 87599,
+   "home": "https://www.glynncounty.org/",
+   "entry": "https://www.glynncounty.org/government/departments/elections-voter-registration"
+  },
+  {
+   "id": "gordon",
+   "name": "Gordon",
+   "fips": "13129",
+   "population": 61701,
+   "home": "https://www.gordoncountyga.gov/",
+   "entry": "https://www.gordoncountyga.gov/274/Board-of-Elections",
+   "also": [
+    "https://georgiasecretaryofstate.net/collections/voter-list-1",
+    "https://www.gordoncountyga.gov/279/Board-of-Elections-Registration",
+    "https://www.gordoncountyga.gov/289/Voting-Maps"
+   ]
+  },
+  {
+   "id": "grady",
+   "name": "Grady",
+   "fips": "13131",
+   "population": 26590,
+   "home": "https://gradycountyga.gov/",
+   "entry": "https://gradycountyga.gov/the-office-of-elections-registration/"
+  },
+  {
+   "id": "greene",
+   "name": "Greene",
+   "fips": "13133",
+   "population": 21367,
+   "home": "https://www.greenecountyga.gov/",
+   "entry": "https://www.greenecountyga.gov/1001/Elections"
+  },
+  {
+   "id": "gwinnett",
+   "name": "Gwinnett",
+   "fips": "13135",
+   "population": 1018099,
+   "home": "https://www.gwinnettcounty.gov/home",
+   "entry": "https://www.gwinnettcounty.gov/government/departments/elections"
+  },
+  {
+   "id": "habersham",
+   "name": "Habersham",
+   "fips": "13137",
+   "population": 50416,
+   "home": "https://www.habershamga.com/",
+   "entry": "https://www.habershamga.com/elections.cfm",
+   "also": [
+    "https://www.habershamga.com/voter-registration.cfm",
+    "https://www.habershamga.com/voter-registration-lists.cfm",
+    "https://www.habershamga.com/board-of-elections-and-registration.cfm"
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "Hall",
+   "fips": "13139",
+   "population": 226568,
+   "home": "https://www.hallcounty.org/",
+   "entry": "https://www.hallcounty.org/249/Elections"
+  },
+  {
+   "id": "hancock",
+   "name": "Hancock",
+   "fips": "13141",
+   "population": 8682,
+   "home": "https://www.hancockcountyga.gov/",
+   "entry": "https://www.hancockcountyga.gov/board-of-elections",
+   "also": [
+    "https://www.hancockcountyga.gov/voter-registration",
+    "https://www.hancockcountyga.gov/upcoming-elections"
+   ]
+  },
+  {
+   "id": "haralson",
+   "name": "Haralson",
+   "fips": "13143",
+   "population": 33066,
+   "home": "https://www.haralsoncountyga.gov/",
+   "entry": "https://www.haralsoncountyga.gov/elections.cfm",
+   "also": [
+    "https://www.haralsoncountyga.gov/board-of-elections.cfm",
+    "https://www.haralsoncountyga.gov/election-central.cfm"
+   ]
+  },
+  {
+   "id": "harris",
+   "name": "Harris",
+   "fips": "13145",
+   "population": 37280,
+   "home": "https://www.harriscountyga.gov/",
+   "entry": "https://www.harriscountyga.gov/board-of-elections-registration/"
+  },
+  {
+   "id": "hart",
+   "name": "Hart",
+   "fips": "13147",
+   "population": 28639,
+   "home": "https://www.hartcountyga.gov/",
+   "entry": "https://www.hartcountyga.gov/electionsboard.html"
+  },
+  {
+   "id": "heard",
+   "name": "Heard",
+   "fips": "13149",
+   "population": 12149,
+   "home": "https://www.heardcountyga.com/",
+   "entry": "https://www.heardcountyga.com/voterReg.html"
+  },
+  {
+   "id": "henry",
+   "name": "Henry",
+   "fips": "13151",
+   "population": 264922,
+   "home": "https://www.henrycountyga.gov/",
+   "entry": "https://www.henrycountyga.gov/elections-voter-registration",
+   "also": [
+    "https://www.henrycountyga.gov/board-of-elections-voter-registration",
+    "https://www.henrycountyga.gov/elections-and-registration",
+    "https://www.henrycountyga.gov/voting"
+   ]
+  },
+  {
+   "id": "houston",
+   "name": "Houston",
+   "fips": "13153",
+   "population": 178214,
+   "home": "https://www.houstoncountyga.gov/",
+   "entry": "https://www.houstoncountyga.gov/residents/board-of-elections.cms"
+  },
+  {
+   "id": "irwin",
+   "name": "Irwin",
+   "fips": "13155",
+   "population": 9020,
+   "home": "https://www.irwincounty-ga.gov/",
+   "entry": "https://irwincounty-ga.gov/departments/568/elections/",
+   "also": [
+    "https://irwincounty-ga.gov/departments/wpbdp_category/elections/"
+   ]
+  },
+  {
+   "id": "jackson",
+   "name": "Jackson",
+   "fips": "13157",
+   "population": 99265,
+   "home": "https://www.jacksoncountygov.com/",
+   "entry": "https://www.jacksoncountygov.com/192/Elections-Registration-Office",
+   "also": [
+    "https://www.jacksoncountygov.com/193/Voter-Information"
+   ]
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper",
+   "fips": "13159",
+   "population": 17632,
+   "home": "https://jaspercountyga.org/",
+   "entry": null,
+   "note": "blocked"
+  },
+  {
+   "id": "jeff-davis",
+   "name": "Jeff Davis",
+   "fips": "13161",
+   "population": 15219,
+   "home": "https://jeffdaviscountyga.gov/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "jefferson",
+   "name": "Jefferson",
+   "fips": "13163",
+   "population": 15011,
+   "home": "https://www.jeffersoncountyga.gov/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "jenkins",
+   "name": "Jenkins",
+   "fips": "13165",
+   "population": 8843,
+   "home": "https://www.jenkinscountyga.com/",
+   "entry": "https://www.jenkinscountyga.com/jenkins-county-registrar.php"
+  },
+  {
+   "id": "johnson",
+   "name": "Johnson",
+   "fips": "13167",
+   "population": 9310,
+   "home": "https://www.johnsonco.org/",
+   "entry": null,
+   "note": "blocked"
+  },
+  {
+   "id": "jones",
+   "name": "Jones",
+   "fips": "13169",
+   "population": 29171,
+   "home": "https://www.jonescountyga.org/",
+   "entry": "https://www.jonescountyga.org/county-directory/elections/"
+  },
+  {
+   "id": "lamar",
+   "name": "Lamar",
+   "fips": "13171",
+   "population": 20941,
+   "home": "https://www.lamarcountyga.gov/",
+   "entry": "https://www.lamarcountyga.gov/board-of-elections-1"
+  },
+  {
+   "id": "lanier",
+   "name": "Lanier",
+   "fips": "13173",
+   "population": 10623,
+   "home": "https://laniercountyboc.com/wp/",
+   "entry": "https://laniercountyboc.com/wp/elections-office/"
+  },
+  {
+   "id": "laurens",
+   "name": "Laurens",
+   "fips": "13175",
+   "population": 51041,
+   "home": "https://www.laurenscoga.org/",
+   "entry": "https://www.laurenscoga.org/259/Board-of-Elections-Registration",
+   "also": [
+    "https://www.laurenscoga.org/262/Voters-Checklist",
+    "https://www.laurenscoga.org/233/Voting-Information"
+   ]
+  },
+  {
+   "id": "lee",
+   "name": "Lee",
+   "fips": "13177",
+   "population": 34179,
+   "home": "https://www.leecountyga.gov/",
+   "entry": "https://www.leecountyga.gov/government/boards/elections-registrations",
+   "also": [
+    "https://www.leecountyga.gov/government/boards/elections-registrations/voting-locations"
+   ]
+  },
+  {
+   "id": "liberty",
+   "name": "Liberty",
+   "fips": "13179",
+   "population": 70313,
+   "home": "https://www.libertycountyga.gov/",
+   "entry": "https://www.libertycountyga.gov/323/Elections-Registration"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "fips": "13181",
+   "population": 8112,
+   "home": "https://lincolncountyga.gov/",
+   "entry": "https://lincolncountyga.gov/elections"
+  },
+  {
+   "id": "long",
+   "name": "Long",
+   "fips": "13183",
+   "population": 21557,
+   "home": "https://www.longcountyga.gov/",
+   "entry": "https://www.longcountyga.gov/elections"
+  },
+  {
+   "id": "lowndes",
+   "name": "Lowndes",
+   "fips": "13185",
+   "population": 122867,
+   "home": "https://www.lowndescounty.com/",
+   "entry": "https://www.lowndescounty.com/221/Elections-Voting",
+   "also": [
+    "https://www.lowndescounty.com/194/Board-of-Elections",
+    "https://www.lowndescounty.com/223/Voter-Registration"
+   ]
+  },
+  {
+   "id": "lumpkin",
+   "name": "Lumpkin",
+   "fips": "13187",
+   "population": 36178,
+   "home": "https://www.lumpkincounty.gov/",
+   "entry": "https://www.lumpkincounty.gov/183/Elections-Registration",
+   "also": [
+    "https://www.lumpkincounty.gov/416/Board-of-Elections-Registration",
+    "https://www.lumpkincounty.gov/412/Where-Do-I-Vote"
+   ]
+  },
+  {
+   "id": "macon",
+   "name": "Macon",
+   "fips": "13193",
+   "population": 11756,
+   "home": "https://www.maconcountyga.gov/",
+   "entry": "https://www.maconcountyga.gov/elections-and-voter-registration.cfm",
+   "also": [
+    "https://www.maconcountyga.gov/board-of-elections-and-registration.cfm"
+   ]
+  },
+  {
+   "id": "madison",
+   "name": "Madison",
+   "fips": "13195",
+   "population": 32919,
+   "home": "https://www.madisoncountyga.us/",
+   "entry": "http://www.mcelections.net/"
+  },
+  {
+   "id": "marion",
+   "name": "Marion",
+   "fips": "13197",
+   "population": 7676,
+   "home": "https://www.marioncountyga.org/",
+   "entry": "https://www.marioncountyga.org/by-department/elections-and-registration/"
+  },
+  {
+   "id": "mcduffie",
+   "name": "McDuffie",
+   "fips": "13189",
+   "population": 21640,
+   "home": "https://www.thomson-mcduffie.gov/",
+   "entry": "https://www.thomson-mcduffie.gov/259/Elections-Registration",
+   "also": [
+    "https://www.thomson-mcduffie.gov/174/Board-of-Elections"
+   ]
+  },
+  {
+   "id": "mcintosh",
+   "name": "McIntosh",
+   "fips": "13191",
+   "population": 11989,
+   "home": "https://www.mcintoshcountyga.com/",
+   "entry": "https://www.mcintoshcountyga.com/247/Board-of-Elections",
+   "also": [
+    "https://www.mcintoshcountyga.com/249/VOTER-GUIDE"
+   ]
+  },
+  {
+   "id": "meriwether",
+   "name": "Meriwether",
+   "fips": "13199",
+   "population": 21516,
+   "home": "https://www.meriwethercountyga.gov/",
+   "entry": "https://www.meriwethercountyga.gov/385/Elections"
+  },
+  {
+   "id": "miller",
+   "name": "Miller",
+   "fips": "13201",
+   "population": 5812,
+   "home": "https://www.millercountyga.gov/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "mitchell",
+   "name": "Mitchell",
+   "fips": "13205",
+   "population": 20467,
+   "home": "https://www.mitchellcountyga.net/",
+   "entry": "https://www.mitchellcountyga.net/board-of-elections-registration/"
+  },
+  {
+   "id": "monroe",
+   "name": "Monroe",
+   "fips": "13207",
+   "population": 32023,
+   "home": "https://www.monroecoga.org/",
+   "entry": "https://www.monroecogaelections.com/"
+  },
+  {
+   "id": "montgomery",
+   "name": "Montgomery",
+   "fips": "13209",
+   "population": 8635,
+   "home": "http://www.montgomeryco.org/",
+   "entry": null,
+   "note": "blocked"
+  },
+  {
+   "id": "morgan",
+   "name": "Morgan",
+   "fips": "13211",
+   "population": 22095,
+   "home": "https://www.morgancountyga.gov/",
+   "entry": "https://www.morgancountyga.gov/111/Elections-Registration",
+   "also": [
+    "https://www.morgancountyga.gov/114/Registering-to-Vote"
+   ]
+  },
+  {
+   "id": "murray",
+   "name": "Murray",
+   "fips": "13213",
+   "population": 41607,
+   "home": "https://www.murraycountyga.org/",
+   "entry": "https://www.murraycountyga.org/77/Elections",
+   "also": [
+    "https://www.murraycountyga.org/359/Board-of-Elections-and-Registration"
+   ]
+  },
+  {
+   "id": "muscogee",
+   "name": "Muscogee",
+   "fips": "13215",
+   "population": 202171,
+   "home": "https://columbusga.org/",
+   "entry": "https://www.columbusga.gov/elections/"
+  },
+  {
+   "id": "newton",
+   "name": "Newton",
+   "fips": "13217",
+   "population": 125583,
+   "home": "https://www.co.newton.ga.us/",
+   "entry": "https://www.co.newton.ga.us/167/Board-of-Elections-Registration"
+  },
+  {
+   "id": "oconee",
+   "name": "Oconee",
+   "fips": "13219",
+   "population": 44893,
+   "home": "https://www.oconeecountyga.gov/",
+   "entry": "https://www.oconeecountyga.gov/1466/Voter-Registration",
+   "also": [
+    "https://www.oconeecountyga.gov/319/Board-of-Elections",
+    "https://www.oconeecountyga.gov/1463/Elections-Registration",
+    "https://www.oconeecountyga.gov/1494/Cancel-your-Voter-Registration"
+   ]
+  },
+  {
+   "id": "oglethorpe",
+   "name": "Oglethorpe",
+   "fips": "13221",
+   "population": 16415,
+   "home": "https://www.oglethorpecountyga.gov/",
+   "entry": "https://www.oglethorpecountyga.gov/elections"
+  },
+  {
+   "id": "paulding",
+   "name": "Paulding",
+   "fips": "13223",
+   "population": 190996,
+   "home": "https://www.paulding.gov/",
+   "entry": "https://www.paulding.gov/216/Elections-Voter-Registration"
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "fips": "13225",
+   "population": 29877,
+   "home": "https://peachcounty.gov/",
+   "entry": "https://peachcounty.gov/board-of-elections/"
+  },
+  {
+   "id": "pickens",
+   "name": "Pickens",
+   "fips": "13227",
+   "population": 37167,
+   "home": "https://www.pickenscountyga.gov/",
+   "entry": "https://pickensgaelections.com/",
+   "also": [
+    "https://www.pickenscountyga.gov/175/Elections",
+    "https://www.pickenscountyga.gov/239/Board-of-Elections"
+   ]
+  },
+  {
+   "id": "pierce",
+   "name": "Pierce",
+   "fips": "13229",
+   "population": 20764,
+   "home": "https://piercecountyga.gov/",
+   "entry": "https://piercecountyga.gov/elections-voting-an-overview/"
+  },
+  {
+   "id": "pike",
+   "name": "Pike",
+   "fips": "13231",
+   "population": 20932,
+   "home": "https://www.pikecoga.gov/",
+   "entry": "https://govote.pikecoga.gov/"
+  },
+  {
+   "id": "polk",
+   "name": "Polk",
+   "fips": "13233",
+   "population": 45514,
+   "home": "https://www.polkga.org/",
+   "entry": "https://www.polkga.org/departments/elections_office/index.php"
+  },
+  {
+   "id": "pulaski",
+   "name": "Pulaski",
+   "fips": "13235",
+   "population": 10172,
+   "home": "https://hawkinsville-pulaski.org/",
+   "entry": "https://hawkinsville-pulaski.org/departments/elections-registrations/"
+  },
+  {
+   "id": "putnam",
+   "name": "Putnam",
+   "fips": "13237",
+   "population": 23722,
+   "home": "https://www.putnamcountyga.us/",
+   "entry": "https://ber.putnam-ga.gov/",
+   "also": [
+    "https://www.putnamcountyga.us/214/Board-of-Elections-and-Registration"
+   ]
+  },
+  {
+   "id": "quitman",
+   "name": "Quitman",
+   "fips": "13239",
+   "population": 2254,
+   "home": "https://www.gqc-ga.org/",
+   "entry": "https://www.gqc-ga.org/home/government/elections-and-voter-registration/"
+  },
+  {
+   "id": "rabun",
+   "name": "Rabun",
+   "fips": "13241",
+   "population": 17764,
+   "home": "https://www.rabuncounty.ga.gov/",
+   "entry": "https://www.rabuncounty.ga.gov/elections"
+  },
+  {
+   "id": "randolph",
+   "name": "Randolph",
+   "fips": "13243",
+   "population": 6156,
+   "home": "https://www.randolphcountyga.com/",
+   "entry": "https://www.randolphcountyga.com/board-of-elections-and-registration"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "fips": "13245",
+   "population": 206559,
+   "home": "https://www.augustaga.gov/",
+   "entry": "https://www.augustaga.gov/3171/Board-of-Elections",
+   "also": [
+    "https://www.augustaga.gov/533/Voting-Info",
+    "https://www.augustaga.gov/2788/Election-Info"
+   ]
+  },
+  {
+   "id": "rockdale",
+   "name": "Rockdale",
+   "fips": "13247",
+   "population": 98416,
+   "home": "https://www.rockdalecountyga.gov/",
+   "entry": "https://www.rockdalecountyga.gov/board-of-elections-voter-registration/",
+   "also": [
+    "https://www.rockdalecountyga.gov/voter-registration-information/"
+   ]
+  },
+  {
+   "id": "schley",
+   "name": "Schley",
+   "fips": "13249",
+   "population": 4593,
+   "home": "https://schleycountyga.us/",
+   "entry": "https://schleycountyga.us/pages/elections-voter-registration"
+  },
+  {
+   "id": "screven",
+   "name": "Screven",
+   "fips": "13251",
+   "population": 14408,
+   "home": "https://www.screvencountyboc.com/",
+   "entry": "https://www.screvencountyboc.com/election-administration"
+  },
+  {
+   "id": "seminole",
+   "name": "Seminole",
+   "fips": "13253",
+   "population": 9162,
+   "home": "https://www.seminolecountyga.com/",
+   "entry": "https://www.seminolecountyga.com/188/Elections-Registration"
+  },
+  {
+   "id": "spalding",
+   "name": "Spalding",
+   "fips": "13255",
+   "population": 70775,
+   "home": "https://www.spaldingcounty.com/",
+   "entry": "https://spaldingcountyelections.com/"
+  },
+  {
+   "id": "stephens",
+   "name": "Stephens",
+   "fips": "13257",
+   "population": 27854,
+   "home": "https://stephenscountyga.gov/",
+   "entry": "https://stephenscountyga.gov/elections-voter-registration/"
+  },
+  {
+   "id": "stewart",
+   "name": "Stewart",
+   "fips": "13259",
+   "population": 4631,
+   "home": null,
+   "entry": null,
+   "note": "site-compromised"
+  },
+  {
+   "id": "sumter",
+   "name": "Sumter",
+   "fips": "13261",
+   "population": 28801,
+   "home": "https://www.sumtercountyga.us/",
+   "entry": "https://www.sumtercountyga.us/80/Voter-Registration-Elections"
+  },
+  {
+   "id": "talbot",
+   "name": "Talbot",
+   "fips": "13263",
+   "population": 5709,
+   "home": "https://www.talbotcountyga.org/",
+   "entry": "https://www.talbotcountyga.org/174/Board-of-Elections-Registration",
+   "also": [
+    "https://georgiasecretaryofstate.net/collections/voter-list-1"
+   ]
+  },
+  {
+   "id": "taliaferro",
+   "name": "Taliaferro",
+   "fips": "13265",
+   "population": 1662,
+   "home": null,
+   "entry": null,
+   "note": "site-down"
+  },
+  {
+   "id": "tattnall",
+   "name": "Tattnall",
+   "fips": "13267",
+   "population": 24376,
+   "home": "https://www.tattnallcountyga.com/",
+   "entry": "https://www.tattnallcountyga.com/board-of-elections-and-registration.cfm"
+  },
+  {
+   "id": "taylor",
+   "name": "Taylor",
+   "fips": "13269",
+   "population": 7818,
+   "home": "https://www.taylorcountyga.com/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "telfair",
+   "name": "Telfair",
+   "fips": "13271",
+   "population": 11195,
+   "home": null,
+   "entry": null,
+   "note": "no-site"
+  },
+  {
+   "id": "terrell",
+   "name": "Terrell",
+   "fips": "13273",
+   "population": 8656,
+   "home": "https://www.terrellcountyga.gov/",
+   "entry": "https://www.terrellcountyga.gov/page5.html"
+  },
+  {
+   "id": "thomas",
+   "name": "Thomas",
+   "fips": "13275",
+   "population": 46368,
+   "home": "https://thomascountyboc.org/",
+   "entry": "https://thomascountyboc.org/elections-and-registration"
+  },
+  {
+   "id": "tift",
+   "name": "Tift",
+   "fips": "13277",
+   "population": 42254,
+   "home": "https://www.tiftcounty.org/",
+   "entry": "https://www.tiftcounty.org/departments/elections.php",
+   "also": [
+    "https://www.tiftcounty.org/government/county_clerk/elections.php"
+   ]
+  },
+  {
+   "id": "toombs",
+   "name": "Toombs",
+   "fips": "13279",
+   "population": 27545,
+   "home": "https://toombscountyga.gov/",
+   "entry": "https://toombscountyga.gov/983-2/"
+  },
+  {
+   "id": "towns",
+   "name": "Towns",
+   "fips": "13281",
+   "population": 13285,
+   "home": "http://www.townscountyga.org/",
+   "entry": "http://www.townscountyga.org/board-of-elections---registration.html"
+  },
+  {
+   "id": "treutlen",
+   "name": "Treutlen",
+   "fips": "13283",
+   "population": 6466,
+   "home": "https://www.treutlencountygov.com/",
+   "entry": "https://www.treutlencountygov.com/government/boards_commission/election_board.php"
+  },
+  {
+   "id": "troup",
+   "name": "Troup",
+   "fips": "13285",
+   "population": 72844,
+   "home": "https://www.troupcountyga.gov/",
+   "entry": "https://www.troupcountyga.gov/services/assistance/elections_registration/index.php"
+  },
+  {
+   "id": "turner",
+   "name": "Turner",
+   "fips": "13287",
+   "population": 8983,
+   "home": "https://www.turnercountygeorgia.com/",
+   "entry": "https://www.turnercountygeorgia.com/departments/elections.html"
+  },
+  {
+   "id": "twiggs",
+   "name": "Twiggs",
+   "fips": "13289",
+   "population": 7597,
+   "home": "https://www.twiggscounty.us/",
+   "entry": "https://www.twiggscounty.us/elections/"
+  },
+  {
+   "id": "union",
+   "name": "Union",
+   "fips": "13291",
+   "population": 27859,
+   "home": "https://www.unioncountyga.gov/",
+   "entry": "https://www.unioncountyga.gov/306/Elections-Voter-Registration",
+   "also": [
+    "https://www.unioncountyga.gov/313/Board-of-Registrars",
+    "https://www.unioncountyga.gov/FormCenter/Board-of-Elections-7/Board-of-Elections-48",
+    "https://www.unioncountyga.gov/308/Board-of-Election"
+   ]
+  },
+  {
+   "id": "upson",
+   "name": "Upson",
+   "fips": "13293",
+   "population": 28500,
+   "home": "https://www.upsoncountyga.org/",
+   "entry": "https://www.upsoncountyga.org/301/Voter-Registration",
+   "also": [
+    "https://www.upsoncountyga.org/192/Board-of-Elections",
+    "https://www.upsoncountyga.org/366/Upson-County-Elections",
+    "https://www.upsoncountyga.org/401/Staff-Election-Board-Members"
+   ]
+  },
+  {
+   "id": "walker",
+   "name": "Walker",
+   "fips": "13295",
+   "population": 70250,
+   "home": "https://www.walkercountyga.gov/",
+   "entry": "https://www.walkercountyga.gov/departments/elections/index.php",
+   "also": [
+    "https://www.walkercountyga.gov/government/boards_commissions_committees/board_of_elections.php"
+   ]
+  },
+  {
+   "id": "walton",
+   "name": "Walton",
+   "fips": "13297",
+   "population": 112696,
+   "home": "https://www.waltoncountyga.gov/",
+   "entry": "https://www.waltoncountyga.gov/282/Elections-Registration",
+   "also": [
+    "https://www.waltoncountyga.gov/331/Board-of-Elections",
+    "https://www.waltoncountyga.gov/614/Cancel-My-Voter-Registration"
+   ]
+  },
+  {
+   "id": "ware",
+   "name": "Ware",
+   "fips": "13299",
+   "population": 36906,
+   "home": "https://www.warecountyga.gov/",
+   "entry": "https://wareelections.com/"
+  },
+  {
+   "id": "warren",
+   "name": "Warren",
+   "fips": "13301",
+   "population": 5269,
+   "home": "https://warrencountyga.gov/",
+   "entry": null,
+   "note": "no-page"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "fips": "13303",
+   "population": 19453,
+   "home": "https://www.washingtoncountyga.gov/",
+   "entry": "https://www.washingtoncountyga.gov/215/Register-to-Vote-Get-Voting-Information"
+  },
+  {
+   "id": "wayne",
+   "name": "Wayne",
+   "fips": "13305",
+   "population": 32481,
+   "home": "https://www.waynecountyga.us/",
+   "entry": "https://www.waynecountyga.us/department/board.php?structureid=96"
+  },
+  {
+   "id": "webster",
+   "name": "Webster",
+   "fips": "13307",
+   "population": 2369,
+   "home": "https://webstercountyga.org/",
+   "entry": "https://webstercountyga.org/boelections/"
+  },
+  {
+   "id": "wheeler",
+   "name": "Wheeler",
+   "fips": "13309",
+   "population": 7570,
+   "home": null,
+   "entry": null,
+   "note": "no-site"
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "fips": "13311",
+   "population": 29802,
+   "home": "https://www.whitecountyga.gov/",
+   "entry": "https://www.whitecountyga.gov/232/Elections-Registration",
+   "also": [
+    "https://www.whitecountyga.gov/304/Elections-Registration-Office",
+    "https://www.whitecountyga.gov/301/White-County-Voter-Information"
+   ]
+  },
+  {
+   "id": "whitfield",
+   "name": "Whitfield",
+   "fips": "13313",
+   "population": 106212,
+   "home": "https://www.whitfieldcountyga.gov/",
+   "entry": "https://www.whitfieldcountyga.gov/government/departments/elections.php"
+  },
+  {
+   "id": "wilcox",
+   "name": "Wilcox",
+   "fips": "13315",
+   "population": 8797,
+   "home": "https://www.wilcoxcountygeorgia.com/",
+   "entry": "https://www.wilcoxcountygeorgia.com/184/Elections"
+  },
+  {
+   "id": "wilkes",
+   "name": "Wilkes",
+   "fips": "13317",
+   "population": 9540,
+   "home": "https://www.washingtonwilkes.org/",
+   "entry": "https://www.washingtonwilkes.org/voter-registration"
+  },
+  {
+   "id": "wilkinson",
+   "name": "Wilkinson",
+   "fips": "13319",
+   "population": 8650,
+   "home": "https://www.wilkinsoncounty.net/",
+   "entry": "https://www.wilkinsoncounty.net/elections-and-registrations-2/"
+  },
+  {
+   "id": "worth",
+   "name": "Worth",
+   "fips": "13321",
+   "population": 20059,
+   "home": "https://www.worthcountyboc.com/",
+   "entry": "https://www.worthcountyboc.com/1539/Elections"
+  }
+ ]
+}

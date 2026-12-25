@@ -1,0 +1,48 @@
+/* Voting links and Georgia county scores. Shared parts are in ../sign.css. */
+:root{--clear:var(--green);--partial:var(--yellow);--none:#8b9891}
+.start{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px 44px;align-items:start}
+.national{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}.pick h1{font-size:clamp(2.300rem,4.300vw,3.500rem)}
+.pick>p{font-size:1.15rem;line-height:1.4}#find{margin-top:24px}#find label,.local label{font-weight:750;display:block;margin-bottom:7px}
+.onpage{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:1rem!important}.onpage a{padding:9px 0}
+.us{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.us svg{width:100%;height:auto;display:block;overflow:visible}
+.us svg a{cursor:pointer;outline:none}.us path{fill:#fff;stroke:var(--sky);stroke-width:2;transition:fill .14s}.us .on path,.us svg .on:hover path{fill:var(--blue)}.us text{font-size:17px;font-weight:750;fill:var(--ink);text-anchor:middle;pointer-events:none}.us text.on{fill:#fff}
+.small-states{display:grid;gap:5px}.small-states a{display:grid;place-items:center;width:46px;height:32px;border-radius:6px;background:#fff;color:var(--ink);font-size:.93rem;font-weight:750;text-decoration:none}.small-states .on{background:var(--blue);color:#fff}
+@media(hover:hover) and (pointer:fine){.us svg a:hover path,.small-states a:hover{fill:var(--yellow);background-color:var(--yellow)}.small-states .on:hover{background:var(--blue)}}
+.start>figure{margin-top:34px}.national figure{align-self:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.map{margin:0}.map figcaption{text-align:center;font-size:.97rem;font-weight:700;margin-top:12px}.map .legend{font-weight:400}#map svg{width:100%;height:auto;display:block;max-height:600px;overflow:visible}
+#map a{cursor:pointer;outline:none}#map path{stroke:var(--sky);stroke-width:1.2}#map a:hover path,#map a:focus path{stroke:var(--ink);stroke-width:2.4}#map .on path{fill:var(--yellow)!important;stroke:var(--ink);stroke-width:2.4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.9rem;color:var(--soft);margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:18px;height:14px;border-radius:3px;display:inline-block}.hatch{background:repeating-linear-gradient(45deg,#fff 0 2px,var(--none) 2px 4px)}
+
+/* The answer: a blue services sign, with each task as a line to follow. */
+.result{padding-block:44px 0}.result:focus,.result:focus-visible{outline:none;box-shadow:none}
+.county-head{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;align-items:flex-start}.county-head h2{font-size:clamp(2.200rem,4.600vw,3.600rem)}
+.contact{display:flex;gap:2px 26px;flex-wrap:wrap;margin:.3em 0 0}.contact a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,5vw,64px);margin-top:24px}.groups h3{margin-bottom:8px}.groups ul{list-style:none;margin:0;padding:0}
+.groups li{display:flex;justify-content:space-between;gap:0 18px;align-items:center;padding:5px 0;border-top:2px solid #ffffff4d;flex-wrap:wrap}
+.groups li>a{font-weight:750;font-size:1.2rem;line-height:1.25;min-height:46px;display:inline-flex;align-items:center}.groups .l{display:flex;gap:0 14px;flex-wrap:wrap;align-items:center;font-size:.97rem;color:var(--dim)}.groups .l a{min-height:44px;display:inline-flex;align-items:center}
+.local{margin-top:26px}.local .field{max-width:520px}.county .hint{margin-top:18px}.county>.actions{margin-top:26px}
+
+.office{padding-top:64px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:32px clamp(32px,5vw,64px);align-items:start}.office>header{grid-column:1/-1}.verdict{font-size:1.2rem;max-width:62ch}
+.gap{border-top:2px solid var(--line);padding:18px 0}.gap h4{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.gap p{margin:.25em 0}.gap .ev{color:var(--soft)}
+.tag{font-size:.93rem;font-weight:650;display:inline-flex;gap:8px;align-items:center;color:var(--soft)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}.dot.clear{background:var(--clear)}.dot.partial{border-radius:2px;rotate:45deg;scale:.86;background:var(--partial);box-shadow:inset 0 0 0 1.5px var(--ink)}.dot.none{background:#fff;border:2.500px solid #63706a}
+.kit h3{margin-bottom:.4em}.kit textarea{width:100%;height:260px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:0;border-radius:12px;padding:16px;background:var(--wash);resize:vertical}.kit .actions,.downloads{margin:12px 0}
+.peers{margin-top:38px}details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:750;min-height:28px}
+main>section:not(.start,.result){padding-block:88px 0}.lead{font-size:1.2rem}
+.bars{margin-top:26px;display:grid;gap:12px}.row{display:grid;grid-template-columns:minmax(150px,250px) 1fr;gap:4px 20px;align-items:center}.row .name{font-weight:700}
+.track{display:flex;gap:3px;height:34px}.seg{display:flex;align-items:center;padding-left:10px;font-size:.97rem;font-weight:750;min-width:0;overflow:visible}.seg:first-child{border-radius:7px 0 0 7px}.seg:last-child{border-radius:0 7px 7px 0}.seg.clear{background:var(--clear);color:#fff}.seg.partial{background:var(--partial)}.seg.none{background:var(--line)}
+.bars .legend{justify-content:flex-start;margin:0 0 6px;font-size:.97rem}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.downloads{display:flex;gap:18px;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:12px 22px;margin:18px 0 6px}.filters label{min-width:0;max-width:100%;font-size:.95rem;font-weight:700;display:grid;gap:5px}.filters :is(input,select){border:2px solid var(--ink);border-radius:8px;padding:.35em .6em;min-height:46px;background:#fff;font-weight:400;font-size:1rem;max-width:100%}
+.scroll{max-height:600px;border-block:2px solid var(--ink)}.peers .scroll{border:0}th,td{padding-block:9px;vertical-align:middle}.scroll thead th{position:sticky;top:0;background:#fff;box-shadow:0 2px var(--ink);border:0;z-index:1}:is(td,thead th).n{padding-right:22px}
+.strip{display:inline-flex;gap:3px;vertical-align:middle}.strip i{width:16px;height:18px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--none)}.strip i.clear{background:var(--clear);box-shadow:none}.strip i.partial{background:var(--partial);box-shadow:inset 0 0 0 1.5px var(--ink)}.strip i:nth-child(3n):not(:last-child){margin-right:5px}
+.prose{max-width:74ch}.prose h3{margin-top:1.8em}.key{margin:1.6em 0;display:grid;gap:14px}.key dt{font-weight:750;display:flex;align-items:center;gap:10px}.key dd{margin:2px 0 0 24px;color:var(--soft)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.95rem;font-weight:650;line-height:1.35;padding:8px 12px;border-radius:8px;max-width:280px;z-index:20}
+@media(max-width:900px){.start,.national,.office{grid-template-columns:minmax(0,1fr)}.start>figure{margin-top:0}.map{max-width:440px;margin-inline:auto;width:100%}.groups{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media(max-width:560px){.us{grid-template-columns:minmax(0,1fr)}.small-states{grid-template-columns:repeat(5,1fr)}.small-states a{width:auto;height:44px}.us text{font-size:21px}.row{grid-template-columns:1fr}.groups li{flex-direction:column;align-items:flex-start;padding:8px 0 6px}.groups li>a{min-height:32px}.groups .l a{min-height:34px}.strip i{width:9px}.strip{gap:2px}.filters select{width:100%}tbody th,thead th:first-child{position:sticky;left:0;background:#fff}thead th:first-child{z-index:2}th,td{padding-right:8px}:is(td,thead th).n{padding-right:8px}}
+@media print{.groups li,.groups li>a{display:block}.national+#result h2::before{content:"Voting in "}.groups li a::after{content:" " attr(href);display:block;font-weight:400;font-size:9pt;overflow-wrap:anywhere}.groups .l,#tip,#georgia,#sources,.local,.start,#statewide,#counties,#method,.actions,.no-print{display:none!important}.groups{gap:10px 30px}body{font-size:11pt}.office{display:block;padding-top:16px}.gap{break-inside:avoid;padding:7px 0}.kit textarea{height:auto;field-sizing:content}}
+/* The card is drawn after the lists load. Hold what sits below it until then, so nothing jumps. */
+@media(scripting:enabled){html:not([data-ready]) :is(#result~section,footer){visibility:hidden}}
+.us:empty{aspect-ratio:975/610}#map:empty{aspect-ratio:520/600}
+@media(forced-colors:active){.us path,#map path,.legend span,.dot,.seg,.strip i{forced-color-adjust:none}}
