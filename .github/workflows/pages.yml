@@ -34,9 +34,7 @@ jobs:
           (cd firstvote && cp index.html styles.css ui.mjs states-core.mjs states.json us-map.json ../_site/firstvote/)
           (cd firstvote/georgia && cp index.html index-ui.mjs index-core.mjs index-data.json map.json ../../_site/firstvote/georgia/)
           # Old addresses lead to the tool.
-          cp redirect.html _site/protocol.html
-          cp redirect.html _site/scan.html
-          cp redirect.html _site/workbench.html
+          cp protocol.html scan.html workbench.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
